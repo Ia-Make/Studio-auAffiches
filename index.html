@@ -240,6 +240,11 @@
                     Mali Traiteur &amp; Événementiel
                 </button>
             </div>
+            <div class="relative w-full overflow-hidden mt-8">
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#FFFFFF] to-transparent z-10"></div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#FFFFFF] to-transparent z-10"></div>
+                <div class="js-showcase-track marquee-track gap-3 sm:gap-4 px-2" data-size="w-24 sm:w-32"></div>
+            </div>
         </section>
 
         <!-- 2.5 NOUVELLE ZONE DEDIEE : GALERIE D'AFFICHES EN DEFILEMENT (Fond blanc pleine largeur) -->
@@ -261,7 +266,7 @@
             <div class="relative w-full overflow-hidden py-2">
                 <div class="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[#FFFFFF] to-transparent z-10"></div>
                 <div class="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-[#FFFFFF] to-transparent z-10"></div>
-                <div id="showcase-marquee-track" class="marquee-track-reverse gap-5 px-2">
+                <div id="showcase-marquee-track" class="js-showcase-track marquee-track-reverse gap-5 px-2">
                     <!-- Injecté par JavaScript -->
                 </div>
             </div>
@@ -445,11 +450,20 @@
                     </div>
                 </div>
             </div>
+            <div class="relative w-full overflow-hidden mt-12">
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#F4F3F1] to-transparent z-10"></div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#F4F3F1] to-transparent z-10"></div>
+                <div class="js-showcase-track marquee-track-reverse gap-3 sm:gap-4 px-2" data-size="w-28 sm:w-36"></div>
+            </div>
         </section>
 
         <!-- 4. SECTION CTA FINALE + FOOTER (Fond blanc avec grands coins arrondis en haut superposés sur #F4F3F1) -->
         <section id="contact" class="grid-bg relative z-10 w-full bg-[#FFFFFF] -mt-12 md:-mt-16 border-t border-black/[0.04] px-6 sm:px-12 pt-16 sm:pt-20 md:pt-24 pb-12 sm:pb-16 text-center">
-            <div class="max-w-[1200px] mx-auto">
+            <div class="absolute inset-0 z-0 flex items-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                <div class="js-showcase-track marquee-track gap-4 sm:gap-5 px-2 opacity-20" data-size="w-32 sm:w-44"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-white/90 via-white/80 to-white/95"></div>
+            </div>
+            <div class="relative z-10 max-w-[1200px] mx-auto">
                 <div class="max-w-2xl mx-auto flex flex-col items-center">
                     <!-- Petite icône circulaire poignée de main -->
                     <div class="w-16 h-16 sm:w-20 sm:h-20 bg-[#F4F3F1] border border-black/5 flex items-center justify-center mb-7">
@@ -651,18 +665,19 @@
 
         // Génération de la zone dédiée de défilement d'affiches (affiche pure sans texte autour)
         function buildShowcaseMarquee() {
-            const track = document.getElementById('showcase-marquee-track');
-            if (!track) return;
-            const createShowcaseCardHTML = (item, idx) => {
-                const realIdx = idx % portfolioItems.length;
-                return `
-                    <button type="button" onclick="openPortfolioModal(${realIdx})" class="group w-56 sm:w-64 aspect-[3/4] shrink-0 overflow-hidden bg-neutral-200 border border-black/10 hover:border-[#1A1A1A] transition-all cursor-pointer">
-                        <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x800/1A1A1A/FFFFFF?text=${encodeURIComponent(item.name)}'" />
-                    </button>
-                `;
-            };
-            const duplicated = [...portfolioItems, ...portfolioItems];
-            track.innerHTML = duplicated.map(createShowcaseCardHTML).join('');
+            document.querySelectorAll('.js-showcase-track').forEach((track) => {
+                const size = track.dataset.size || 'w-56 sm:w-64';
+                const createShowcaseCardHTML = (item, idx) => {
+                    const realIdx = idx % portfolioItems.length;
+                    return `
+                        <button type="button" onclick="openPortfolioModal(${realIdx})" class="group ${size} aspect-[3/4] shrink-0 overflow-hidden bg-neutral-200 border border-black/10 hover:border-[#1A1A1A] transition-all cursor-pointer">
+                            <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x800/1A1A1A/FFFFFF?text=${encodeURIComponent(item.name)}'" />
+                        </button>
+                    `;
+                };
+                const duplicated = [...portfolioItems, ...portfolioItems];
+                track.innerHTML = duplicated.map(createShowcaseCardHTML).join('');
+            });
         }
 
         // Génération de la grille dans la modale Portfolio (affiche pure sans texte autour)
