@@ -73,6 +73,26 @@
         .marquee-track-reverse:hover {
             animation-play-state: paused;
         }
+        /* Défilement vertical */
+        @keyframes marquee-vertical {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+        .marquee-track-vertical {
+            display: flex;
+            flex-direction: column;
+            height: max-content;
+            animation: marquee-vertical 36s linear infinite;
+            will-change: transform;
+        }
+        .marquee-track-vertical:hover { animation-play-state: paused; }
+        .marquee-track-vertical-reverse { animation-direction: reverse; }
+        /* Défilement lié au scroll */
+        .js-parallax-track {
+            display: flex;
+            width: max-content;
+            will-change: transform;
+        }
 
         /* Grille de fond a lignes fines (tout le site) */
         .grid-bg {
@@ -93,6 +113,12 @@
             <!-- Grille de fond a lignes fines -->
             <div class="absolute inset-0 z-0 pointer-events-none bg-[linear-gradient(to_right,rgba(26,26,26,0.08)_2px,transparent_2px),linear-gradient(to_bottom,rgba(26,26,26,0.08)_2px,transparent_2px)] bg-[size:56px_56px]" aria-hidden="true"></div>
             <div class="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(244,243,241,0.9)_95%)]" aria-hidden="true"></div>
+            <div class="hidden xl:block absolute left-4 top-0 bottom-0 z-0 w-32 overflow-hidden opacity-30 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" aria-hidden="true">
+                <div class="js-showcase-track marquee-track-vertical gap-4" data-size="w-32" data-limit="10"></div>
+            </div>
+            <div class="hidden xl:block absolute right-4 top-0 bottom-0 z-0 w-32 overflow-hidden opacity-30 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" aria-hidden="true">
+                <div class="js-showcase-track marquee-track-vertical marquee-track-vertical-reverse gap-4" data-size="w-32" data-limit="10"></div>
+            </div>
             <div class="relative z-10 max-w-[1200px] mx-auto">
                 <!-- Header (barre du haut) -->
                 <header class="px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-4">
@@ -243,7 +269,7 @@
             <div class="relative w-full overflow-hidden mt-8">
                 <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#FFFFFF] to-transparent z-10"></div>
                 <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#FFFFFF] to-transparent z-10"></div>
-                <div class="js-showcase-track marquee-track gap-3 sm:gap-4 px-2" data-size="w-24 sm:w-32"></div>
+                <div class="js-showcase-track marquee-track gap-3 sm:gap-4 px-2" data-size="w-24 sm:w-32" style="animation-duration:56s"></div>
             </div>
         </section>
 
@@ -453,14 +479,16 @@
             <div class="relative w-full overflow-hidden mt-12">
                 <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#F4F3F1] to-transparent z-10"></div>
                 <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#F4F3F1] to-transparent z-10"></div>
-                <div class="js-showcase-track marquee-track-reverse gap-3 sm:gap-4 px-2" data-size="w-28 sm:w-36"></div>
+                <div class="js-showcase-track js-parallax-track gap-3 sm:gap-4 px-2" data-size="w-28 sm:w-36" data-speed="0.18"></div>
             </div>
         </section>
 
         <!-- 4. SECTION CTA FINALE + FOOTER (Fond blanc avec grands coins arrondis en haut superposés sur #F4F3F1) -->
         <section id="contact" class="grid-bg relative z-10 w-full bg-[#FFFFFF] -mt-12 md:-mt-16 border-t border-black/[0.04] px-6 sm:px-12 pt-16 sm:pt-20 md:pt-24 pb-12 sm:pb-16 text-center">
-            <div class="absolute inset-0 z-0 flex items-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
-                <div class="js-showcase-track marquee-track gap-4 sm:gap-5 px-2 opacity-20" data-size="w-32 sm:w-44"></div>
+            <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none select-none overflow-hidden [perspective:900px]" aria-hidden="true">
+                <div class="w-full [transform:rotateX(18deg)_scale(1.18)]">
+                    <div class="js-showcase-track marquee-track gap-4 sm:gap-5 px-2 opacity-25" data-size="w-32 sm:w-44"></div>
+                </div>
                 <div class="absolute inset-0 bg-gradient-to-b from-white/90 via-white/80 to-white/95"></div>
             </div>
             <div class="relative z-10 max-w-[1200px] mx-auto">
@@ -675,7 +703,8 @@
                         </button>
                     `;
                 };
-                const duplicated = [...portfolioItems, ...portfolioItems];
+                const base = track.dataset.limit ? portfolioItems.slice(0, parseInt(track.dataset.limit, 10)) : portfolioItems;
+                const duplicated = [...base, ...base];
                 track.innerHTML = duplicated.map(createShowcaseCardHTML).join('');
             });
         }
@@ -751,6 +780,20 @@
         // Initialisation du bandeau Hero et des icônes Lucide
         buildHeroMarquee();
         buildShowcaseMarquee();
+
+        // Défilement lié au scroll de la page
+        const parallaxTracks = document.querySelectorAll('.js-parallax-track');
+        function updateParallax() {
+            parallaxTracks.forEach((track) => {
+                const speed = parseFloat(track.dataset.speed || '0.15');
+                const rect = track.parentElement.getBoundingClientRect();
+                const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
+                track.style.transform = 'translateX(' + (-offset * speed) + 'px)';
+            });
+        }
+        window.addEventListener('scroll', updateParallax, { passive: true });
+        window.addEventListener('resize', updateParallax);
+        updateParallax();
         if (typeof lucide !== 'undefined') {
             lucide.createIcons();
         }
