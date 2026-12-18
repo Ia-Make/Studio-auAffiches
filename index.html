@@ -82,16 +82,6 @@
 
         <!-- 1. EN-TÊTE + HERO (Fond #F4F3F1 pleine largeur avec grands coins arrondis en bas) -->
         <div class="relative w-full bg-[#F4F3F1] overflow-hidden border-b border-black/[0.04]">
-            <!-- Bandeau horizontal d'affiches animées en arrière-plan (z-0) -->
-            <div class="absolute inset-0 z-0 flex items-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
-                <div id="hero-marquee-track" class="marquee-track gap-5 sm:gap-6 px-2">
-                    <!-- Les affiches seront injectées et dupliquées par JS pour une boucle infinie -->
-                </div>
-                <!-- Voile blanc/beige dégradé pour garantir un contraste et une lisibilité parfaits du texte -->
-                <div class="absolute inset-0 bg-gradient-to-b from-[#F4F3F1]/50 via-[#F4F3F1]/25 to-[#F4F3F1]/65"></div>
-                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(244,243,241,0.4)_0%,rgba(244,243,241,0.05)_65%,rgba(244,243,241,0.35)_100%)]"></div>
-            </div>
-
             <div class="relative z-10 max-w-[1200px] mx-auto">
                 <!-- Header (barre du haut) -->
                 <header class="px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-4">
@@ -127,42 +117,42 @@
             </header>
 
             <!-- Section Hero -->
-            <section class="px-5 sm:px-8 md:px-12 pt-10 sm:pt-14 md:pt-16 pb-16 sm:pb-20 md:pb-24 text-center flex flex-col items-center">
-                <!-- Avatar circulaire avec bulle blanche inclinée -->
-                <div class="relative inline-flex items-center justify-center mb-8">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 overflow-hidden bg-[#E8E8E6] border-2 border-white ring-1 ring-black/10 flex items-center justify-center">
-                        <!-- Avatar illustratif avec fallback -->
-                        <img 
-                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" 
-                            alt="Fondateur AfficheIA Mali"
-                            onerror="this.src='https://placehold.co/200x200/1A1A1A/FFFFFF?text=IA'"
-                            class="w-full h-full object-cover object-top"
-                        />
-                    </div>
-                    <!-- Badge blanc incliné à droite -->
-                    <span class="absolute -right-20 sm:-right-24 top-3 badge-tilt-right bg-white text-[#1A1A1A] text-[11px] sm:text-xs font-semibold px-3.5 py-1.5 border border-black/10 whitespace-nowrap">
-                        AfficheIA Mali 👋
-                    </span>
-                </div>
+<section class="px-5 sm:px-8 md:px-12 pt-12 sm:pt-16 md:pt-20 pb-14 sm:pb-20 text-center flex flex-col items-center">
+    <h1 class="font-display font-bold text-3xl sm:text-5xl md:text-[58px] leading-[1.08] tracking-tight text-[#1A1A1A] max-w-4xl">
+        Je crée des affiches publicitaires <span class="text-neutral-400">avec l'IA</span> pour vos commerces au Mali.
+    </h1>
 
-                <!-- Grand titre centré -->
-                <h1 class="font-display font-bold text-3xl sm:text-5xl md:text-[54px] leading-[1.12] tracking-tight text-[#1A1A1A] max-w-3xl mb-5">
-                    Je crée des affiches publicitaires avec l'IA pour vos commerces au Mali.
-                </h1>
+    <!-- Éventail d'affiches réelles -->
+    <div class="relative w-full mt-12 sm:mt-16 mb-10">
+        <span class="absolute left-[6%] sm:left-[16%] -top-4 z-40 bg-[#2DD4BF] text-white text-[11px] sm:text-xs font-bold px-3 py-1.5 shadow-md">Boutique Djiguiya</span>
+        <span class="absolute right-[6%] sm:right-[15%] top-2 z-40 bg-[#7C5CFF] text-white text-[11px] sm:text-xs font-bold px-3 py-1.5 shadow-md">Sore Telecom</span>
+        <div class="flex items-end justify-center">
+            <img src="images/moto-djanga.jpg" alt="Moto Djanga" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[-14deg] translate-y-6 z-10 hover:scale-105 transition-transform" />
+            <img src="images/albaraka.jpg" alt="Superette Al-Baraka" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[-9deg] translate-y-3 z-20 hover:scale-105 transition-transform" />
+            <img src="images/delices-bamako.jpg" alt="Les Délices de Bamako" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[-4deg] translate-y-1 z-30 hover:scale-105 transition-transform" />
+            <img src="images/djiguiya.jpg" alt="Boutique Djiguiya" class="w-16 sm:w-32 md:w-44 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 z-40 hover:scale-105 transition-transform" />
+            <img src="images/traiteur-mali.jpg" alt="Mali Traiteur" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[4deg] translate-y-1 z-30 hover:scale-105 transition-transform" />
+            <img src="images/energie-solaire.jpg" alt="Mali Énergie Solaire" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[9deg] translate-y-3 z-20 hover:scale-105 transition-transform" />
+            <img src="images/sore-telecom.jpg" alt="Sore Telecom" class="w-16 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 rotate-[14deg] translate-y-6 z-10 hover:scale-105 transition-transform" />
+        </div>
+    </div>
 
-                <!-- Sous-titre court -->
-                <p class="text-sm sm:text-base md:text-[17px] text-[#1A1A1A] max-w-xl leading-relaxed mb-9">
-                    Des visuels professionnels, rapides et abordables pour booster vos ventes à Bamako et partout au Mali.
-                </p>
-                    <!-- Bouton pill noir principal -->
-                    <button 
-                        type="button"
-                        onclick="openPortfolioModal()"
-                        class="pill-btn inline-flex items-center gap-2 px-7 py-3.5 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-neutral-800 cursor-pointer shadow-sm">
-                        <span>Découvrir mes affiches</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                    </button>
-                </section>
+    <p class="text-sm sm:text-base text-[#1A1A1A] max-w-xl leading-relaxed mb-9">
+        Des visuels professionnels, rapides et abordables pour booster vos ventes à Bamako et partout au Mali.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="https://wa.me/22390076820?text=Bonjour%20AfficheIA%20Mali%2C%20je%20souhaite%20commander%20une%20affiche%20publicitaire."
+           target="_blank" rel="noopener noreferrer"
+           class="pill-btn inline-flex items-center gap-2 px-7 py-3.5 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-neutral-800 shadow-sm">
+            Commander sur WhatsApp
+        </a>
+        <button type="button" onclick="openPricingModal()"
+            class="pill-btn inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#1A1A1A] text-sm font-medium border border-black/15 hover:border-[#1A1A1A] hover:bg-neutral-50 cursor-pointer">
+            Voir les tarifs
+        </button>
+    </div>
+</section>
             </div>
         </div>
 
