@@ -324,7 +324,9 @@
                     <!-- Injecté par JavaScript -->
                 </div>
 
-                <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+                <div class="relative">
+                    <div id="gallery-grid" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory" style="scrollbar-width: thin; -webkit-overflow-scrolling: touch;"></div>
+                </div>
 
                 <div id="gallery-empty" class="hidden text-center py-16">
                     <p class="text-sm text-[#1A1A1A]">Aucune affiche ne correspond à votre recherche.</p>
@@ -911,7 +913,7 @@
             const grid = document.getElementById('gallery-grid');
             if (!grid) return;
             grid.innerHTML = portfolioItems.map((item, idx) => `
-                <button type="button" onclick="openLightbox(${idx})" class="group relative aspect-[3/4] overflow-hidden bg-neutral-200 border border-black/10 hover:border-[#1A1A1A] transition-all cursor-pointer">
+                <button type="button" onclick="openLightbox(${idx})" class="group relative shrink-0 snap-start w-52 sm:w-64 aspect-[3/4] overflow-hidden bg-neutral-200 border border-black/10 hover:border-[#1A1A1A] transition-all cursor-pointer">
                     <img src="${item.imageUrl}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x800/1A1A1A/FFFFFF?text=${encodeURIComponent(item.name)}'" />
                     <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-3 pt-10 text-left">
                         <p class="text-white font-display font-bold text-xs sm:text-sm leading-tight">${item.name}</p>
