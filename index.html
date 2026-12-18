@@ -90,6 +90,13 @@
         }
         .marquee-track-vertical:hover { animation-play-state: paused; }
         .marquee-track-vertical-reverse { animation-direction: reverse; }
+
+        @keyframes fanIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.7) rotate(10deg); filter: blur(4px); }
+            60% { opacity: 1; filter: blur(0); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); filter: blur(0); }
+        }
+        .fan-anim { animation: fanIn 0.7s cubic-bezier(0.22, 1.35, 0.36, 1) both; }
         /* Défilement lié au scroll */
         .js-parallax-track {
             display: flex;
@@ -179,16 +186,16 @@
 
     <!-- Éventail d'affiches réelles -->
     <div class="relative w-full mt-12 sm:mt-16 mb-10">
-        <span class="absolute left-[6%] sm:left-[16%] -top-4 z-40 bg-[#2DD4BF] text-white text-[11px] sm:text-xs font-bold px-3 py-1.5 shadow-md">Boutique Djiguiya</span>
-        <span class="absolute right-[6%] sm:right-[15%] top-2 z-40 bg-[#7C5CFF] text-white text-[11px] sm:text-xs font-bold px-3 py-1.5 shadow-md">Sore Telecom</span>
+        <span id="fan-label-left" class="absolute left-[6%] sm:left-[16%] -top-4 z-40 bg-[#2DD4BF] text-white text-[11px] sm:text-xs font-bold px-3 py-1.5 shadow-md">Boutique Djiguiya</span>
+        <span id="fan-label-right" class="absolute right-[6%] sm:right-[15%] top-2 z-40 bg-[#7C5CFF] text-white text-[11px] sm:text-xs font-bold px-3 py-1.5 shadow-md">Sore Telecom</span>
         <div class="flex items-end justify-center">
-            <img src="images/moto-djanga.jpg" alt="Moto Djanga" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[-14deg] translate-y-6 z-10 hover:scale-105 transition-transform" />
-            <img src="images/new1-1yqGTtxy7WSLEFysRTMT.jpg" alt="Beyond the Stars" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[-9deg] translate-y-3 z-20 hover:scale-105 transition-transform" />
-            <img src="images/new7-xQwHHBmVLRWhOCEDyhoQ.jpg" alt="Summer Splash" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[-4deg] translate-y-1 z-30 hover:scale-105 transition-transform" />
-            <img src="images/new16-cCA7UxY9iZAjPdXqjreP.jpg" alt="African Queen Couture" class="w-16 sm:w-32 md:w-44 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 z-40 hover:scale-105 transition-transform" />
-            <img src="images/new21-TEaqzTmcKs1jhPSHOW4N.jpg" alt="Parcos en Concert" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[4deg] translate-y-1 z-30 hover:scale-105 transition-transform" />
-            <img src="images/new17-4VR4wRhw0Pf5iz8avV7k.jpg" alt="Champions Cup 2027" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 -mr-2 sm:-mr-4 md:-mr-5 rotate-[9deg] translate-y-3 z-20 hover:scale-105 transition-transform" />
-            <img src="images/new9-GZ1QQeDACV77pIrQ8H40.jpg" alt="Night of Legends" class="w-16 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 rotate-[14deg] translate-y-6 z-10 hover:scale-105 transition-transform" />
+            <div class="fan-slot -mr-2 rotate-[-14deg] translate-y-6 z-10"><img src="images/moto-djanga.jpg" alt="Moto Djanga" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 sm:-mr-4 md:-mr-5" /></div>
+            <div class="fan-slot -mr-2 rotate-[-9deg] translate-y-3 z-20"><img src="images/new1-1yqGTtxy7WSLEFysRTMT.jpg" alt="Beyond the Stars" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 sm:-mr-4 md:-mr-5" /></div>
+            <div class="fan-slot -mr-2 rotate-[-4deg] translate-y-1 z-30"><img src="images/new7-xQwHHBmVLRWhOCEDyhoQ.jpg" alt="Summer Splash" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 sm:-mr-4 md:-mr-5" /></div>
+            <div class="fan-slot -mr-2 z-40"><img src="images/new16-cCA7UxY9iZAjPdXqjreP.jpg" alt="African Queen Couture" class="w-16 sm:w-32 md:w-44 aspect-[3/4] object-cover shadow-xl border border-black/10 sm:-mr-4 md:-mr-5" /></div>
+            <div class="fan-slot -mr-2 rotate-[4deg] translate-y-1 z-30"><img src="images/new21-TEaqzTmcKs1jhPSHOW4N.jpg" alt="Parcos en Concert" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 sm:-mr-4 md:-mr-5" /></div>
+            <div class="fan-slot -mr-2 rotate-[9deg] translate-y-3 z-20"><img src="images/new17-4VR4wRhw0Pf5iz8avV7k.jpg" alt="Champions Cup 2027" class="w-14 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10 sm:-mr-4 md:-mr-5" /></div>
+            <div class="fan-slot rotate-[14deg] translate-y-6 z-10"><img src="images/new9-GZ1QQeDACV77pIrQ8H40.jpg" alt="Night of Legends" class="w-16 sm:w-28 md:w-40 aspect-[3/4] object-cover shadow-xl border border-black/10" /></div>
         </div>
     </div>
 
@@ -1105,6 +1112,35 @@
         buildHeroMarquee();
         buildShowcaseMarquee();
         renderGallery();
+
+        // Rotation de l'éventail du hero toutes les 3 secondes
+        const fanImgs = document.querySelectorAll('.fan-slot img');
+        const fanLeft = document.getElementById('fan-label-left');
+        const fanRight = document.getElementById('fan-label-right');
+        let fanOffset = 0;
+        function setFanSlot(i, item, delay) {
+            const img = fanImgs[i];
+            if (!img || !item) return;
+            img.classList.remove('fan-anim');
+            img.style.animationDelay = delay + 'ms';
+            void img.offsetWidth;
+            img.src = item.imageUrl;
+            img.alt = item.name;
+            img.classList.add('fan-anim');
+        }
+        if (fanImgs.length) {
+            fanImgs.forEach((img, i) => setFanSlot(i, portfolioItems[i], i * 70));
+            updateFanLabels();
+            setInterval(() => {
+                fanOffset = (fanOffset + 7) % portfolioItems.length;
+                fanImgs.forEach((img, i) => setFanSlot(i, portfolioItems[(fanOffset + i) % portfolioItems.length], i * 70));
+                updateFanLabels();
+            }, 3000);
+        }
+        function updateFanLabels() {
+            if (fanLeft) fanLeft.textContent = portfolioItems[(fanOffset + 1) % portfolioItems.length].name;
+            if (fanRight) fanRight.textContent = portfolioItems[(fanOffset + 5) % portfolioItems.length].name;
+        }
 
         // Défilement lié au scroll de la page
         const parallaxTracks = document.querySelectorAll('.js-parallax-track');
