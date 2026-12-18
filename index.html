@@ -73,6 +73,14 @@
         .marquee-track-reverse:hover {
             animation-play-state: paused;
         }
+
+        /* Grille de fond a lignes fines (tout le site) */
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(26,26,26,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(26,26,26,0.05) 1px, transparent 1px);
+            background-size: 56px 56px;
+        }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen w-full overflow-x-hidden">
@@ -160,7 +168,7 @@
         </div>
 
         <!-- 2. BANDEAU DES COMMERCES / SECTEURS (Fond blanc pleine largeur) -->
-        <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 py-10 sm:py-12">
+        <section class="grid-bg w-full bg-[#FFFFFF] px-6 sm:px-10 py-10 sm:py-12">
             <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-10 md:gap-x-12 gap-y-5 text-center">
                 <button type="button" onclick="openPortfolioModal(0)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Boutique Djiguiya
@@ -235,7 +243,7 @@
         </section>
 
         <!-- 2.5 NOUVELLE ZONE DEDIEE : GALERIE D'AFFICHES EN DEFILEMENT (Fond blanc pleine largeur) -->
-        <section id="galerie" class="w-full bg-[#FFFFFF] pb-16 sm:pb-20 overflow-hidden">
+        <section id="galerie" class="grid-bg w-full bg-[#FFFFFF] pb-16 sm:pb-20 overflow-hidden">
             <div class="max-w-[1200px] mx-auto px-6 sm:px-10 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
                     <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-2">Portfolio en direct</span>
@@ -260,7 +268,7 @@
         </section>
 
         <!-- 2.6 GRANDE ZONE "À LA UNE" (Mise en avant grand format) -->
-        <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 pb-16 sm:pb-24">
+        <section class="grid-bg w-full bg-[#FFFFFF] px-6 sm:px-10 pb-16 sm:pb-24">
             <div class="max-w-[1200px] mx-auto bg-[#1A1A1A] text-white p-6 sm:p-10 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center overflow-hidden">
                 <div class="lg:col-span-7 flex flex-col items-start">
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/10 text-white px-3 py-1 mb-5">
@@ -297,7 +305,7 @@
         </section>
 
         <!-- 2.7 MOSAÏQUE VARIÉE (Grandes et petites zones) -->
-        <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 pb-16 sm:pb-24">
+        <section class="grid-bg w-full bg-[#FFFFFF] px-6 sm:px-10 pb-16 sm:pb-24">
             <div class="max-w-[1200px] mx-auto">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                     <div>
@@ -332,7 +340,7 @@
         </section>
 
         <!-- 3. SECTION SERVICES (Fond #F4F3F1 avec grands coins arrondis en haut) -->
-        <section id="services" class="w-full bg-[#F4F3F1] border-t border-black/[0.04] px-6 sm:px-10 md:px-16 pt-16 sm:pt-20 md:pt-24 pb-24 sm:pb-28 md:pb-32">
+        <section id="services" class="grid-bg w-full bg-[#F4F3F1] border-t border-black/[0.04] px-6 sm:px-10 md:px-16 pt-16 sm:pt-20 md:pt-24 pb-24 sm:pb-28 md:pb-32">
             <div class="max-w-[1200px] mx-auto">
                 <!-- Titre centré -->
                 <div class="text-center max-w-2xl mx-auto mb-12">
