@@ -1,218 +1,666 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio d'Affiches — Affiches uniques créées par l'IA</title>
-  <meta name="description" content="Studio d'Affiches crée des affiches uniques et sur mesure grâce à l'intelligence artificielle : affiches personnalisées, portraits IA, visuels événementiels et réseaux sociaux." />
-  <meta name="theme-color" content="#0b0b12" />
-  <meta property="og:title" content="Studio d'Affiches — Affiches uniques créées par l'IA" />
-  <meta property="og:description" content="Affiches personnalisées, portraits IA, visuels événementiels : votre idée devient un visuel d'exception, livré en haute définition." />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5c7a'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial, sans-serif' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfficheIA - Site Vitrine</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Configuration Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Chargement de Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Boutons pill avec transition douce */
+        .pill-btn {
+            border-radius: 9999px;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* Badges inclinés */
+        .badge-tilt {
+            transform: rotate(-4deg);
+        }
+        .badge-tilt-right {
+            transform: rotate(6deg);
+        }
+        /* Animation douce pour les modales */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.22s ease-out forwards;
+        }
+        /* Animation marquee horizontale infinie pour les affiches en arrière-plan du Hero */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 38s linear infinite;
+            will-change: transform;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+        /* Défilement inverse pour la galerie dédiée */
+        .marquee-track-reverse {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 45s linear infinite reverse;
+            will-change: transform;
+        }
+        .marquee-track-reverse:hover {
+            animation-play-state: paused;
+        }
+    </style>
 </head>
-<body>
+<body class="font-sans antialiased min-h-screen w-full overflow-x-hidden">
 
-  <header class="header">
-    <nav class="nav container">
-      <a href="#accueil" class="logo">Studio<span>d'Affiches</span></a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#creations">Créations</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#processus">Processus</a></li>
-        <li><a href="#contact" class="btn btn-small">Commander</a></li>
-      </ul>
-    </nav>
-  </header>
+    <!-- CONTENEUR PRINCIPAL PLEINE LARGEUR (Sans cadre extérieur) -->
+    <div id="accueil" class="w-full min-h-screen bg-[#FFFFFF]">
 
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="accueil">
-      <div class="container hero-inner">
-        <p class="hero-badge">✦ Créations assistées par intelligence artificielle</p>
-        <h1>Des affiches <em>uniques</em>,<br />imaginées par l'IA.</h1>
-        <p class="hero-sub">
-          Studio d'Affiches transforme votre idée en visuel d'exception.
-          Affiches personnalisées, portraits IA, visuels événementiels —
-          livrés en haute définition, prêts à imprimer ou à publier.
-        </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Commander mon affiche</a>
-          <a href="#creations" class="btn btn-ghost">Voir les créations</a>
-        </div>
-        <ul class="hero-stats">
-          <li><strong>48 h</strong><span>Première proposition</span></li>
-          <li><strong>HD</strong><span>Prêt à imprimer</span></li>
-          <li><strong>∞</strong><span>Styles possibles</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- CREATIONS -->
-    <section class="section" id="creations">
-      <div class="container">
-        <p class="section-kicker">Galerie</p>
-        <h2 class="section-title">Nos créations</h2>
-        <p class="section-sub">
-          Quelques univers explorés par le studio. Chaque affiche est une pièce unique,
-          générée par IA puis retouchée à la main.
-        </p>
-        <div class="filters" id="filters">
-          <button class="filter active" data-filter="all">Tout</button>
-          <button class="filter" data-filter="art">Art</button>
-          <button class="filter" data-filter="event">Événement</button>
-          <button class="filter" data-filter="brand">Marque</button>
-        </div>
-        <div class="gallery" id="gallery">
-          <figure class="poster" data-cat="art">
-            <div class="poster-art art-1"><span>Nuit Néon</span></div>
-            <figcaption>Art généré — série « Nuit Néon »</figcaption>
-          </figure>
-          <figure class="poster" data-cat="event">
-            <div class="poster-art art-2"><span>Festival Riviera</span></div>
-            <figcaption>Affiche événementielle — Festival Riviera</figcaption>
-          </figure>
-          <figure class="poster" data-cat="art">
-            <div class="poster-art art-3"><span>Cosmos</span></div>
-            <figcaption>Art généré — série « Cosmos »</figcaption>
-          </figure>
-          <figure class="poster" data-cat="brand">
-            <div class="poster-art art-4"><span>Café Aura</span></div>
-            <figcaption>Visuel de marque — Café Aura</figcaption>
-          </figure>
-          <figure class="poster" data-cat="art">
-            <div class="poster-art art-5"><span>Afro Futur</span></div>
-            <figcaption>Art généré — série « Afro Futur »</figcaption>
-          </figure>
-          <figure class="poster" data-cat="event">
-            <div class="poster-art art-6"><span>Expo Rétro</span></div>
-            <figcaption>Affiche événementielle — Expo Rétro</figcaption>
-          </figure>
-        </div>
-        <p class="gallery-note">
-          🔒 Les visuels ci-dessus sont des aperçus de style. Vos affiches sont créées
-          sur mesure, à partir de votre brief.
-        </p>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section section-alt" id="services">
-      <div class="container">
-        <p class="section-kicker">Services</p>
-        <h2 class="section-title">Ce que je crée pour vous</h2>
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon">🖼️</div>
-            <h3>Affiches personnalisées</h3>
-            <p>Votre marque, votre produit, votre message : une affiche sur mesure qui capte le regard et donne envie.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">👤</div>
-            <h3>Portraits &amp; illustrations IA</h3>
-            <p>Portraits stylisés, avatars uniques, illustrations de marque : votre image, version artistique.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">🎟️</div>
-            <h3>Affiches événementielles</h3>
-            <p>Concerts, expositions, soirées, lancements : une affiche qui remplit la salle et marque les esprits.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">📱</div>
-            <h3>Visuels réseaux sociaux</h3>
-            <p>Formats adaptés à Instagram, LinkedIn et l'affichage urbain, déclinés depuis une même création.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROCESSUS -->
-    <section class="section" id="processus">
-      <div class="container">
-        <p class="section-kicker">Processus</p>
-        <h2 class="section-title">De l'idée à l'affiche en 4 étapes</h2>
-        <ol class="steps">
-          <li class="step">
-            <span class="step-num">1</span>
-            <div>
-              <h3>Votre brief</h3>
-              <p>Vous me décrivez votre idée, votre style, vos couleurs et l'usage prévu de l'affiche.</p>
+        <!-- 1. EN-TÊTE + HERO (Fond #F4F3F1 pleine largeur avec grands coins arrondis en bas) -->
+        <div class="relative w-full bg-[#F4F3F1] rounded-b-[40px] md:rounded-b-[64px] overflow-hidden border-b border-black/[0.04]">
+            <!-- Bandeau horizontal d'affiches animées en arrière-plan (z-0) -->
+            <div class="absolute inset-0 z-0 flex items-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                <div id="hero-marquee-track" class="marquee-track gap-4 sm:gap-5 px-2 opacity-60">
+                    <!-- Les affiches seront injectées et dupliquées par JS pour une boucle infinie -->
+                </div>
+                <!-- Voile blanc/beige dégradé pour garantir un contraste et une lisibilité parfaits du texte -->
+                <div class="absolute inset-0 bg-gradient-to-b from-[#F4F3F1]/90 via-[#F4F3F1]/75 to-[#F4F3F1]/95"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(244,243,241,0.92)_0%,rgba(244,243,241,0.45)_65%,rgba(244,243,241,0.85)_100%)]"></div>
             </div>
-          </li>
-          <li class="step">
-            <span class="step-num">2</span>
-            <div>
-              <h3>Création par l'IA</h3>
-              <p>Je génère plusieurs pistes visuelles à partir de votre brief, sous 48 heures.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step-num">3</span>
-            <div>
-              <h3>Retouches ensemble</h3>
-              <p>On affine la piste choisie : composition, typographie, couleurs, jusqu'au résultat parfait.</p>
-            </div>
-          </li>
-          <li class="step">
-            <span class="step-num">4</span>
-            <div>
-              <h3>Livraison HD</h3>
-              <p>Vous recevez vos fichiers haute définition, prêts à imprimer ou à publier en ligne.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
 
-    <!-- CONTACT -->
-    <section class="section section-alt" id="contact">
-      <div class="container contact-inner">
-        <div>
-          <p class="section-kicker">Contact</p>
-          <h2 class="section-title">Parlons de votre affiche</h2>
-          <p class="section-sub">
-            Décrivez votre projet en quelques lignes : je reviens vers vous rapidement
-            avec un prix et un délai.
-          </p>
-          <ul class="contact-list">
-            <li>📧 <a href="mailto:contact@studiodaffiches.example">contact@studiodaffiches.example</a></li>
-            <li>📸 <a href="#">@studiodaffiches</a></li>
-          </ul>
+            <div class="relative z-10 max-w-[1200px] mx-auto">
+                <!-- Header (barre du haut) -->
+                <header class="px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                    <span id="email-text" class="text-xs sm:text-sm font-medium text-neutral-600 mr-1">
+                        samuel.inbiz@gmail.com
+                    </span>
+                    <button 
+                        id="copy-email-btn"
+                        type="button"
+                        class="pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white text-[#1A1A1A] border border-black/10 hover:bg-[#1A1A1A] hover:text-white cursor-pointer flex items-center gap-1.5">
+                        <span id="copy-label">Copier</span>
+                    </button>
+                    <a 
+                        href="https://wa.me/22390076820?text=Bonjour%20AfficheIA%20Mali%2C%20je%20souhaite%20cr%C3%A9er%20une%20affiche%20publicitaire."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white text-[#1A1A1A] border border-black/15 hover:border-[#1A1A1A] hover:bg-neutral-50 flex items-center gap-1.5">
+                        WhatsApp
+                    </a>
+                </div>
+
+                <!-- Droite : Navigation discrète -->
+                <nav class="hidden sm:flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-600">
+                    <a href="#accueil" class="hover:text-[#1A1A1A] transition-colors">Accueil</a>
+                    <span class="text-neutral-300">/</span>
+                    <button type="button" onclick="openPortfolioModal()" class="hover:text-[#1A1A1A] transition-colors cursor-pointer">Portfolio</button>
+                    <span class="text-neutral-300">/</span>
+                    <button type="button" onclick="openPricingModal()" class="hover:text-[#1A1A1A] transition-colors cursor-pointer">Tarifs</button>
+                    <span class="text-neutral-300">/</span>
+                    <a href="#contact" class="hover:text-[#1A1A1A] transition-colors">Contact</a>
+                </nav>
+            </header>
+
+            <!-- Section Hero -->
+            <section class="px-5 sm:px-8 md:px-12 pt-10 sm:pt-14 md:pt-16 pb-16 sm:pb-20 md:pb-24 text-center flex flex-col items-center">
+                <!-- Avatar circulaire avec bulle blanche inclinée -->
+                <div class="relative inline-flex items-center justify-center mb-8">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-[#E8E8E6] border-2 border-white ring-1 ring-black/10 flex items-center justify-center">
+                        <!-- Avatar illustratif avec fallback -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" 
+                            alt="Fondateur AfficheIA Mali"
+                            onerror="this.src='https://placehold.co/200x200/1A1A1A/FFFFFF?text=IA'"
+                            class="w-full h-full object-cover object-top"
+                        />
+                    </div>
+                    <!-- Badge blanc incliné à droite -->
+                    <span class="absolute -right-20 sm:-right-24 top-3 badge-tilt-right bg-white text-[#1A1A1A] text-[11px] sm:text-xs font-semibold px-3.5 py-1.5 rounded-full border border-black/10 whitespace-nowrap">
+                        AfficheIA Mali 👋
+                    </span>
+                </div>
+
+                <!-- Grand titre centré -->
+                <h1 class="font-display font-bold text-3xl sm:text-5xl md:text-[54px] leading-[1.12] tracking-tight text-[#1A1A1A] max-w-3xl mb-5">
+                    Je crée des affiches publicitaires avec l'IA pour vos commerces au Mali.
+                </h1>
+
+                <!-- Sous-titre court -->
+                <p class="text-sm sm:text-base md:text-[17px] text-neutral-600 max-w-xl leading-relaxed mb-9">
+                    Des visuels professionnels, rapides et abordables pour booster vos ventes à Bamako et partout au Mali.
+                </p>
+                    <!-- Bouton pill noir principal -->
+                    <button 
+                        type="button"
+                        onclick="openPortfolioModal()"
+                        class="pill-btn inline-flex items-center gap-2 px-7 py-3.5 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-neutral-800 cursor-pointer shadow-sm">
+                        <span>Découvrir mes affiches</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </section>
+            </div>
         </div>
-        <form class="form" id="contact-form" action="mailto:contact@studiodaffiches.example" method="post" enctype="text/plain">
-          <label>
-            Votre nom
-            <input type="text" name="nom" required placeholder="Ex. Marie Dupont" />
-          </label>
-          <label>
-            Votre email
-            <input type="email" name="email" required placeholder="marie@exemple.com" />
-          </label>
-          <label>
-            Votre projet
-            <textarea name="projet" rows="5" required placeholder="Ex. Une affiche pour l'ouverture de mon café, style rétro, tons chauds…"></textarea>
-          </label>
-          <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
-        </form>
-      </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Studio d'Affiches — Affiches créées avec l'IA.</p>
-      <p class="footer-note">Site vitrine — Tous droits réservés.</p>
+        <!-- 2. BANDEAU DES COMMERCES / SECTEURS (Fond blanc pleine largeur) -->
+        <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 py-10 sm:py-12">
+            <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-10 md:gap-x-12 gap-y-5 text-center">
+                <button type="button" onclick="openPortfolioModal(0)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Boutique Djiguiya
+                </button>
+                <button type="button" onclick="openPortfolioModal(1)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Superette Al-Baraka
+                </button>
+                <button type="button" onclick="openPortfolioModal(2)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Salon Kègè
+                </button>
+                <button type="button" onclick="openPortfolioModal(3)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Quincaillerie Moderne
+                </button>
+                <button type="button" onclick="openPortfolioModal(4)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Sore Telecom
+                </button>
+                <button type="button" onclick="openPortfolioModal(5)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Moto Djanga
+                </button>
+                <button type="button" onclick="openPortfolioModal(6)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Les Délices de Bamako
+                </button>
+                <button type="button" onclick="openPortfolioModal(7)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Mali Énergie Solaire
+                </button>
+            </div>
+        </section>
+
+        <!-- 2.5 NOUVELLE ZONE DEDIEE : GALERIE D'AFFICHES EN DEFILEMENT (Fond blanc pleine largeur) -->
+        <section id="galerie" class="w-full bg-[#FFFFFF] pb-16 sm:pb-20 overflow-hidden">
+            <div class="max-w-[1200px] mx-auto px-6 sm:px-10 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-2">Portfolio en direct</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-[#1A1A1A]">
+                        Autres réalisations en défilement
+                    </h2>
+                </div>
+                <button type="button" onclick="openPortfolioModal()" class="text-xs sm:text-sm font-semibold text-[#1A1A1A] hover:underline flex items-center gap-1 cursor-pointer">
+                    <span>Voir tout en grille</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Bandeau défilant cliquable avec bords fondus -->
+            <div class="relative w-full overflow-hidden py-2">
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[#FFFFFF] to-transparent z-10"></div>
+                <div class="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-[#FFFFFF] to-transparent z-10"></div>
+                <div id="showcase-marquee-track" class="marquee-track-reverse gap-5 px-2">
+                    <!-- Injecté par JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.6 GRANDE ZONE "À LA UNE" (Mise en avant grand format) -->
+        <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 pb-16 sm:pb-24">
+            <div class="max-w-[1200px] mx-auto bg-[#1A1A1A] text-white rounded-[36px] md:rounded-[48px] p-6 sm:p-10 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center overflow-hidden">
+                <div class="lg:col-span-7 flex flex-col items-start">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/10 text-white px-3 py-1 rounded-full mb-5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        Format Grand Impact
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-[42px] leading-[1.12] tracking-tight mb-4">
+                        Des visuels pensés pour attirer l'œil sur WhatsApp & Facebook.
+                    </h2>
+                    <p class="text-sm sm:text-base text-neutral-300 leading-relaxed mb-8 max-w-xl">
+                        Que vous vendiez des bazins, des téléphones, des motos ou des services de beauté à Bamako, chaque affiche est calibrée pour être lisible instantanément sur téléphone et imprimable en haute qualité.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 sm:gap-6 w-full max-w-md pt-6 border-t border-white/10">
+                        <div>
+                            <div class="font-display font-bold text-xl sm:text-2xl">24h</div>
+                            <div class="text-[11px] text-neutral-400">Délai moyen</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-xl sm:text-2xl">3 000 F</div>
+                            <div class="text-[11px] text-neutral-400">À partir de</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-xl sm:text-2xl">HD</div>
+                            <div class="text-[11px] text-neutral-400">Statut & Impression</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <button type="button" onclick="openPortfolioModal(0)" class="group w-full max-w-[300px] aspect-[3/4] rounded-3xl overflow-hidden bg-neutral-800 border border-white/15 hover:scale-[1.02] transition-transform cursor-pointer">
+                        <img src="images/djiguiya.jpg" alt="Boutique Djiguiya" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/2A2A2A/FFFFFF?text=Boutique+Djiguiya'" />
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2.7 MOSAÏQUE VARIÉE (Grandes et petites zones) -->
+        <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 pb-16 sm:pb-24">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-2">Formats variés</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-[#1A1A1A]">
+                            Grands formats & vignettes rapides
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+                    <!-- Grande carte verticale -->
+                    <button type="button" onclick="openPortfolioModal(1)" class="md:col-span-5 md:row-span-2 group rounded-[28px] overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer min-h-[360px]">
+                        <img src="images/albaraka.jpg" alt="Superette Al-Baraka" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x800/232321/FFFFFF?text=Superette+Al-Baraka'" />
+                    </button>
+
+                    <!-- Carte moyenne horizontale -->
+                    <button type="button" onclick="openPortfolioModal(4)" class="md:col-span-7 group rounded-[28px] overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer aspect-[16/9] md:aspect-auto md:h-64">
+                        <img src="images/sore-telecom.jpg" alt="Sore Telecom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/800x450/181C24/FFFFFF?text=Sore+Telecom'" />
+                    </button>
+
+                    <!-- Deux petites cartes compactes côte à côte -->
+                    <button type="button" onclick="openPortfolioModal(2)" class="md:col-span-3 group rounded-[24px] overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer aspect-square">
+                        <img src="images/kege.jpg" alt="Salon Kègè" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/400x400/2B2627/FFFFFF?text=Salon+Kege'" />
+                    </button>
+
+                    <button type="button" onclick="openPortfolioModal(5)" class="md:col-span-4 group rounded-[24px] overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer aspect-[16/10] md:aspect-auto">
+                        <img src="images/moto-djanga.jpg" alt="Moto Djanga" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/500x320/241E1E/FFFFFF?text=Moto+Djanga'" />
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SECTION SERVICES (Fond #F4F3F1 avec grands coins arrondis en haut) -->
+        <section id="services" class="w-full bg-[#F4F3F1] rounded-t-[40px] md:rounded-t-[64px] border-t border-black/[0.04] px-6 sm:px-10 md:px-16 pt-16 sm:pt-20 md:pt-24 pb-24 sm:pb-28 md:pb-32">
+            <div class="max-w-[1200px] mx-auto">
+                <!-- Titre centré -->
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="font-display font-semibold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#1A1A1A]">
+                        Des affiches sur-mesure <span class="text-neutral-400 font-normal">pour chaque secteur d'activité</span>
+                    </h2>
+                </div>
+
+                <!-- Séparateur avec badge incliné "Nos Services" -->
+                <div class="relative flex items-center justify-center mb-12">
+                    <div class="w-full border-t border-black/[0.08]"></div>
+                    <span class="absolute badge-tilt bg-white text-[#1A1A1A] text-xs font-semibold px-4 py-1.5 rounded-full border border-black/10">
+                        Nos Services
+                    </span>
+                </div>
+
+                <!-- Grille des 4 services -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
+                    <!-- Service 1 -->
+                    <div class="flex flex-col items-start">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center mb-4">
+                            <i data-lucide="shirt" class="w-5 h-5 text-[#1A1A1A] stroke-[1.5]"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-[#1A1A1A] mb-2">Boutiques & Mode</h3>
+                        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+                            Bazins, pagnes, prêt-à-porter, bijoux et promotions saisonnières.
+                        </p>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="flex flex-col items-start">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center mb-4">
+                            <i data-lucide="store" class="w-5 h-5 text-[#1A1A1A] stroke-[1.5]"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-[#1A1A1A] mb-2">Alimentation & Commerce</h3>
+                        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+                            Superettes, boulangeries, épiceries et marchés.
+                        </p>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="flex flex-col items-start">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center mb-4">
+                            <i data-lucide="scissors" class="w-5 h-5 text-[#1A1A1A] stroke-[1.5]"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-[#1A1A1A] mb-2">Services & Beauté</h3>
+                        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+                            Salons de coiffure, esthétique, cosmétiques, télécoms.
+                        </p>
+                    </div>
+                    <!-- Service 4 -->
+                    <div class="flex flex-col items-start">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center mb-4">
+                            <i data-lucide="wrench" class="w-5 h-5 text-[#1A1A1A] stroke-[1.5]"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-[#1A1A1A] mb-2">Artisanat & Matériaux</h3>
+                        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+                            Quincailleries, garages, motos, énergie solaire et ateliers.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sous-zone compacte : Comment ça marche en 3 étapes -->
+                <div class="mt-16 pt-12 border-t border-black/[0.08]">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                        <div class="bg-white rounded-2xl p-5 border border-black/5 flex items-start gap-4">
+                            <span class="w-8 h-8 rounded-full bg-[#1A1A1A] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-[#1A1A1A] mb-1">Envoyez vos infos</h4>
+                                <p class="text-xs text-neutral-500 leading-relaxed">Texte, promo, numéro et quartier sur WhatsApp.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-black/5 flex items-start gap-4">
+                            <span class="w-8 h-8 rounded-full bg-[#1A1A1A] text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-[#1A1A1A] mb-1">Création IA en 24h</h4>
+                                <p class="text-xs text-neutral-500 leading-relaxed">Design sur-mesure adapté à votre commerce.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-black/5 flex items-start gap-4">
+                            <span class="w-8 h-8 rounded-full bg-[#1A1A1A] text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-[#1A1A1A] mb-1">Livraison & Retouches</h4>
+                                <p class="text-xs text-neutral-500 leading-relaxed">Réception en HD, prêt pour statut & impression.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECTION CTA FINALE + FOOTER (Fond blanc avec grands coins arrondis en haut superposés sur #F4F3F1) -->
+        <section id="contact" class="relative z-10 w-full bg-[#FFFFFF] rounded-t-[40px] md:rounded-t-[64px] -mt-12 md:-mt-16 border-t border-black/[0.04] px-6 sm:px-12 pt-16 sm:pt-20 md:pt-24 pb-12 sm:pb-16 text-center">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="max-w-2xl mx-auto flex flex-col items-center">
+                    <!-- Petite icône circulaire poignée de main -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F4F3F1] border border-black/5 flex items-center justify-center mb-7">
+                        <i data-lucide="handshake" class="w-8 h-8 sm:w-9 sm:h-9 text-[#1A1A1A] stroke-[1.4]"></i>
+                    </div>
+
+                    <!-- Grand titre -->
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-[44px] leading-[1.15] tracking-tight text-[#1A1A1A] mb-4">
+                        Boostez vos ventes aujourd'hui avec une affiche IA
+                    </h2>
+
+                    <!-- Sous-titre -->
+                    <p class="text-sm sm:text-base text-neutral-500 mb-9">
+                        Prête en 24h à partir de 3 000 FCFA. Discutons de votre projet.
+                    </p>
+
+                    <!-- Deux boutons pills -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+                        <a 
+                            href="https://wa.me/22390076820?text=Bonjour%20AfficheIA%20Mali%2C%20je%20souhaite%20commander%20une%20affiche%20publicitaire."
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="pill-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#1A1A1A] text-white text-sm font-medium hover:bg-neutral-800">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Commander sur WhatsApp</span>
+                        </a>
+                        <button 
+                            type="button"
+                            onclick="openPricingModal()"
+                            class="pill-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#1A1A1A] text-sm font-medium border border-black/20 hover:border-[#1A1A1A] hover:bg-neutral-50 cursor-pointer">
+                            <span>Voir les tarifs</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. FOOTER -->
+                <footer class="mt-16 sm:mt-24 pt-8 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+                    <div>
+                        © 2026 AfficheIA Mali. Tous droits réservés.
+                    </div>
+                    <div class="flex items-center gap-2 font-medium">
+                        <a href="https://wa.me/22390076820" target="_blank" rel="noopener noreferrer" class="hover:text-[#1A1A1A] transition-colors">WhatsApp</a>
+                        <span class="text-neutral-300">/</span>
+                        <a href="#" class="hover:text-[#1A1A1A] transition-colors">Facebook</a>
+                        <span class="text-neutral-300">/</span>
+                        <a href="#" class="hover:text-[#1A1A1A] transition-colors">TikTok</a>
+                    </div>
+                </footer>
+            </div>
+        </section>
     </div>
-  </footer>
 
-  <script src="script.js"></script>
+    <!-- MODALE PORTFOLIO -->
+    <div id="portfolio-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closePortfolioModal()">
+        <div class="modal-animate bg-[#F4F3F1] rounded-[32px] max-w-4xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-black/10 shadow-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 class="font-display font-bold text-2xl text-[#1A1A1A]">Mes Affiches IA</h3>
+                    <p class="text-xs sm:text-sm text-neutral-500">Exemples de créations pour des commerces à Bamako & au Mali</p>
+                </div>
+                <button type="button" onclick="closePortfolioModal()" class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors cursor-pointer" aria-label="Fermer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- Injecté par JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE TARIFS -->
+    <div id="pricing-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closePricingModal()">
+        <div class="modal-animate bg-[#F4F3F1] rounded-[32px] max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-black/10 shadow-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h3 class="font-display font-bold text-2xl text-[#1A1A1A]">Tarifs & Packs</h3>
+                    <p class="text-xs sm:text-sm text-neutral-500">Des prix clairs et accessibles, livraison rapide en 24h</p>
+                </div>
+                <button type="button" onclick="closePricingModal()" class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors cursor-pointer" aria-label="Fermer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Offre Promo / Flash -->
+                <div class="bg-white rounded-2xl p-6 border border-black/10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Promo / Offre Flash</span>
+                        <h4 class="font-display font-bold text-xl text-[#1A1A1A] mt-2">3 000 – 7 000 FCFA</h4>
+                        <p class="text-xs text-neutral-500 mt-1 mb-4">Boutique, service, vente express, statut WhatsApp</p>
+                        <ul class="space-y-2 text-xs text-neutral-600 mb-6">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>Visuel accrocheur & texte lisible</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>Format adapté (carré ou story/statut)</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>1 petite retouche incluse</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/22390076820?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Affiche%20Promo%20%2F%20Offre%20Flash%20(3%20000%20%C3%A0%207%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="pill-btn w-full py-2.5 text-center text-xs font-semibold bg-neutral-100 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white">
+                        Choisir Promo Flash
+                    </a>
+                </div>
+                <!-- Offre Événement / Fête -->
+                <div class="bg-white rounded-2xl p-6 border border-black/10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Événement / Fête</span>
+                        <h4 class="font-display font-bold text-xl text-[#1A1A1A] mt-2">5 000 – 15 000 FCFA</h4>
+                        <p class="text-xs text-neutral-500 mt-1 mb-4">Soirée, concert, anniversaire, mariage, conférence, match</p>
+                        <ul class="space-y-2 text-xs text-neutral-600 mb-6">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>Mise en scène plus travaillée</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>Hiérarchie des infos (date, lieu, heure, contacts, visuels)</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>2 retouches incluses</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/22390076820?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Affiche%20%C3%89v%C3%A9nement%20%2F%20F%C3%AAte%20(5%20000%20%C3%A0%2015%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="pill-btn w-full py-2.5 text-center text-xs font-semibold bg-neutral-100 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white">
+                        Choisir Événement
+                    </a>
+                </div>
+                <!-- Pack Événement ou Promo -->
+                <div class="bg-[#1A1A1A] text-white rounded-2xl p-6 border border-[#1A1A1A] flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Pack Complet • Populaire</span>
+                        <h4 class="font-display font-bold text-xl mt-2">10 000 – 25 000 FCFA</h4>
+                        <p class="text-xs text-neutral-400 mt-1 mb-4">1 affiche principale + 2 déclinaisons story/statut (bientôt / J-1 / aujourd'hui)</p>
+                        <ul class="space-y-2 text-xs text-neutral-200 mb-6">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-white shrink-0 mt-0.5"></i> <span>Même univers visuel décliné</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-white shrink-0 mt-0.5"></i> <span>Maximise le partage sur WhatsApp & réseaux</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-white shrink-0 mt-0.5"></i> <span>Paiement Orange / Moov Money</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/22390076820?text=Bonjour%2C%20je%20souhaite%20commander%20le%20Pack%20%C3%89v%C3%A9nement%20ou%20Promo%20(10%20000%20%C3%A0%2025%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="pill-btn w-full py-2.5 text-center text-xs font-semibold bg-white text-[#1A1A1A] hover:bg-neutral-200">
+                        Choisir le Pack
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données du portfolio correspondant aux 8 commerces maliens.
+        // Astuce : Remplacez imageUrl: "" par le lien ou chemin local de votre vraie affiche générée (ex: "images/djiguiya.jpg")
+        const portfolioItems = [
+            { name: "Boutique Djiguiya", sector: "Mode & Bazins", promo: "-30% à -50%", location: "Grand Marché, Bamako", icon: "shirt", accent: "bg-[#1A1A1A] text-white", imageUrl: "images/djiguiya.jpg" },
+            { name: "Superette Al-Baraka", sector: "Alimentation", promo: "-15% à -25%", location: "Kalaban Coura, Bamako", icon: "store", accent: "bg-[#232321] text-white", imageUrl: "images/albaraka.jpg" },
+            { name: "Salon Kègè", sector: "Coiffure & Beauté", promo: "-20% sur tout", location: "ACI 2000, Bamako", icon: "scissors", accent: "bg-[#2B2627] text-white", imageUrl: "images/kege.jpg" },
+            { name: "Quincaillerie Le Bâtisseur", sector: "Matériaux", promo: "-15% chantier", location: "Sogoniko, Bamako", icon: "wrench", accent: "bg-[#1F2429] text-white", imageUrl: "images/batisseur.jpg" },
+            { name: "Sore Telecom", sector: "High-Tech & MM", promo: "Jusqu'à -35%", location: "Badalabougou, Bamako", icon: "smartphone", accent: "bg-[#181C24] text-white", imageUrl: "images/sore-telecom.jpg" },
+            { name: "Moto Djanga", sector: "Motos & Pièces", promo: "-100 000 FCFA", location: "Lafiabougou, Bamako", icon: "bike", accent: "bg-[#241E1E] text-white", imageUrl: "images/moto-djanga.jpg" },
+            { name: "Les Délices de Bamako", sector: "Boulangerie", promo: "3 achetés = 1 offert", location: "Niamakoro, Bamako", icon: "croissant", accent: "bg-[#2A2520] text-white", imageUrl: "images/delices-bamako.jpg" },
+            { name: "Mali Énergie Solaire", sector: "Solaire & Kits", promo: "Jusqu'à -20%", location: "Sotuba, Bamako", icon: "sun", accent: "bg-[#1D2420] text-white", imageUrl: "images/energie-solaire.jpg" }
+        ];
+
+        // Génération du bandeau horizontal infini (Marquee) en arrière-plan du Hero
+        function buildHeroMarquee() {
+            const track = document.getElementById('hero-marquee-track');
+            if (!track) return;
+            const createCardHTML = (item) => {
+                if (item.imageUrl) {
+                    return `
+                        <div class="w-44 sm:w-52 md:w-56 aspect-[3/4] rounded-2xl overflow-hidden border border-black/10 shrink-0 bg-white">
+                            <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="w-44 sm:w-52 md:w-56 aspect-[3/4] rounded-2xl ${item.accent} p-4 flex flex-col justify-between shrink-0 border border-black/10">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] uppercase tracking-wider text-neutral-400 font-medium">${item.sector}</span>
+                            <i data-lucide="${item.icon}" class="w-4 h-4 text-white/70"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block bg-white text-[#1A1A1A] text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2">
+                                ${item.promo}
+                            </span>
+                            <h4 class="font-display font-bold text-sm sm:text-base leading-tight text-white">${item.name}</h4>
+                        </div>
+                        <div class="text-[10px] text-neutral-400 pt-2 border-t border-white/10 truncate">
+                            ${item.location}
+                        </div>
+                    </div>
+                `;
+            };
+            // On duplique la liste pour un défilement continu sans coupure
+            const duplicated = [...portfolioItems, ...portfolioItems];
+            track.innerHTML = duplicated.map(createCardHTML).join('');
+        }
+
+        // Génération de la zone dédiée de défilement d'affiches (affiche pure sans texte autour)
+        function buildShowcaseMarquee() {
+            const track = document.getElementById('showcase-marquee-track');
+            if (!track) return;
+            const createShowcaseCardHTML = (item, idx) => {
+                const realIdx = idx % portfolioItems.length;
+                return `
+                    <button type="button" onclick="openPortfolioModal(${realIdx})" class="group w-56 sm:w-64 aspect-[3/4] shrink-0 rounded-2xl overflow-hidden bg-neutral-200 border border-black/10 hover:border-[#1A1A1A] transition-all cursor-pointer">
+                        <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x800/1A1A1A/FFFFFF?text=${encodeURIComponent(item.name)}'" />
+                    </button>
+                `;
+            };
+            const duplicated = [...portfolioItems, ...portfolioItems];
+            track.innerHTML = duplicated.map(createShowcaseCardHTML).join('');
+        }
+
+        // Génération de la grille dans la modale Portfolio (affiche pure sans texte autour)
+        function renderPortfolioGrid(highlightIndex = -1) {
+            const grid = document.getElementById('portfolio-grid');
+            if (!grid) return;
+            grid.innerHTML = portfolioItems.map((item, idx) => `
+                <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-neutral-200 border ${idx === highlightIndex ? 'border-[#1A1A1A] ring-2 ring-[#1A1A1A]/20' : 'border-black/10'}">
+                    <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/1A1A1A/FFFFFF?text=${encodeURIComponent(item.name)}'" />
+                </div>
+            `).join('');
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        // Gestion de la modale Portfolio
+        function openPortfolioModal(highlightIndex = -1) {
+            const modal = document.getElementById('portfolio-modal');
+            if (!modal) return;
+            renderPortfolioGrid(highlightIndex);
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePortfolioModal() {
+            const modal = document.getElementById('portfolio-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Gestion de la modale Tarifs
+        function openPricingModal() {
+            const modal = document.getElementById('pricing-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
+
+        function closePricingModal() {
+            const modal = document.getElementById('pricing-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Copie de l'adresse email avec execCommand (compatible iframe)
+        const copyBtn = document.getElementById('copy-email-btn');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                const emailText = document.getElementById('email-text').textContent.trim();
+                const tempInput = document.createElement('textarea');
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                const label = document.getElementById('copy-label');
+                if (label) {
+                    label.textContent = 'Copié !';
+                    setTimeout(() => { label.textContent = 'Copier'; }, 2000);
+                }
+            });
+        }
+
+        // Initialisation du bandeau Hero et des icônes Lucide
+        buildHeroMarquee();
+        buildShowcaseMarquee();
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    </script>
 </body>
 </html>
