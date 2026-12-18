@@ -84,12 +84,12 @@
         <div class="relative w-full bg-[#F4F3F1] rounded-b-[40px] md:rounded-b-[64px] overflow-hidden border-b border-black/[0.04]">
             <!-- Bandeau horizontal d'affiches animées en arrière-plan (z-0) -->
             <div class="absolute inset-0 z-0 flex items-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
-                <div id="hero-marquee-track" class="marquee-track gap-4 sm:gap-5 px-2 opacity-90">
+                <div id="hero-marquee-track" class="marquee-track gap-5 sm:gap-6 px-2">
                     <!-- Les affiches seront injectées et dupliquées par JS pour une boucle infinie -->
                 </div>
                 <!-- Voile blanc/beige dégradé pour garantir un contraste et une lisibilité parfaits du texte -->
-                <div class="absolute inset-0 bg-gradient-to-b from-[#F4F3F1]/65 via-[#F4F3F1]/40 to-[#F4F3F1]/80"></div>
-                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(244,243,241,0.55)_0%,rgba(244,243,241,0.15)_65%,rgba(244,243,241,0.5)_100%)]"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-[#F4F3F1]/50 via-[#F4F3F1]/25 to-[#F4F3F1]/65"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(244,243,241,0.4)_0%,rgba(244,243,241,0.05)_65%,rgba(244,243,241,0.35)_100%)]"></div>
             </div>
 
             <div class="relative z-10 max-w-[1200px] mx-auto">
@@ -587,13 +587,13 @@
             const createCardHTML = (item) => {
                 if (item.imageUrl) {
                     return `
-                        <div class="w-44 sm:w-52 md:w-56 aspect-[3/4] rounded-2xl overflow-hidden border border-black/10 shrink-0 bg-white">
+                        <div class="w-56 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden border border-black/10 shadow-lg shrink-0 bg-white">
                             <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
                         </div>
                     `;
                 }
                 return `
-                    <div class="w-44 sm:w-52 md:w-56 aspect-[3/4] rounded-2xl ${item.accent} p-4 flex flex-col justify-between shrink-0 border border-black/10">
+                    <div class="w-56 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl ${item.accent} p-5 flex flex-col justify-between shrink-0 border border-black/10 shadow-lg">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] uppercase tracking-wider text-neutral-400 font-medium">${item.sector}</span>
                             <i data-lucide="${item.icon}" class="w-4 h-4 text-white/70"></i>
