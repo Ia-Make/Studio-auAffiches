@@ -221,6 +221,39 @@
             </div>
         </div>
 
+        <!-- 1.5 GALERIE COMPLETE : RECHERCHE, TAGS, FILTRES (juste après la présentation) -->
+        <section id="galerie" class="grid-bg w-full bg-[#FFFFFF] px-6 sm:px-10 py-16 sm:py-20">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A] bg-[#F4F3F1] border border-black/10 px-4 py-1.5 mb-4">Galerie complète</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#1A1A1A]">
+                        Toutes mes créations
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#1A1A1A] leading-relaxed mt-3">
+                        Cherchez un style, filtrez par secteur, puis cliquez sur une affiche : je recrée ce style pour votre commerce.
+                    </p>
+                </div>
+
+                <div class="max-w-xl mx-auto relative mb-4">
+                    <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input id="gallery-search" type="text" oninput="applyGalleryFilters()" placeholder="Rechercher un commerce, un secteur, un quartier…"
+                        class="w-full bg-white border border-black/15 pl-10 pr-4 py-3 text-sm text-[#1A1A1A] placeholder:text-neutral-400 focus:outline-none focus:border-[#1A1A1A]" />
+                </div>
+
+                <div id="gallery-tags" class="flex flex-wrap items-center justify-center gap-2 mb-8">
+                    <!-- Injecté par JavaScript -->
+                </div>
+
+                <div class="relative">
+                    <div id="gallery-grid" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory" style="scrollbar-width: thin; -webkit-overflow-scrolling: touch;"></div>
+                </div>
+
+                <div id="gallery-empty" class="hidden text-center py-16">
+                    <p class="text-sm text-[#1A1A1A]">Aucune affiche ne correspond à votre recherche.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- 2. BANDEAU DES COMMERCES / SECTEURS (Fond blanc pleine largeur) -->
         <section class="grid-bg w-full bg-[#FFFFFF] px-6 sm:px-10 py-10 sm:py-12">
             <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-10 md:gap-x-12 gap-y-5 text-center">
@@ -298,39 +331,6 @@
                 <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-[#FFFFFF] to-transparent z-10"></div>
                 <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-[#FFFFFF] to-transparent z-10"></div>
                 <div class="js-showcase-track marquee-track gap-3 sm:gap-4 px-2" data-size="w-24 sm:w-32" style="animation-duration:56s"></div>
-            </div>
-        </section>
-
-        <!-- 2.5 GALERIE COMPLETE : RECHERCHE, TAGS, FILTRES -->
-        <section id="galerie" class="grid-bg w-full bg-[#FFFFFF] border-t border-black/[0.04] px-6 sm:px-10 py-16 sm:py-20">
-            <div class="max-w-[1200px] mx-auto">
-                <div class="text-center max-w-2xl mx-auto mb-8">
-                    <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#1A1A1A] bg-[#F4F3F1] border border-black/10 px-4 py-1.5 mb-4">Galerie complète</span>
-                    <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl tracking-tight text-[#1A1A1A]">
-                        Toutes mes créations
-                    </h2>
-                    <p class="text-sm sm:text-base text-[#1A1A1A] leading-relaxed mt-3">
-                        Cherchez un style, filtrez par secteur, puis cliquez sur une affiche : je recrée ce style pour votre commerce.
-                    </p>
-                </div>
-
-                <div class="max-w-xl mx-auto relative mb-4">
-                    <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                    <input id="gallery-search" type="text" oninput="applyGalleryFilters()" placeholder="Rechercher un commerce, un secteur, un quartier…"
-                        class="w-full bg-white border border-black/15 pl-10 pr-4 py-3 text-sm text-[#1A1A1A] placeholder:text-neutral-400 focus:outline-none focus:border-[#1A1A1A]" />
-                </div>
-
-                <div id="gallery-tags" class="flex flex-wrap items-center justify-center gap-2 mb-8">
-                    <!-- Injecté par JavaScript -->
-                </div>
-
-                <div class="relative">
-                    <div id="gallery-grid" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory" style="scrollbar-width: thin; -webkit-overflow-scrolling: touch;"></div>
-                </div>
-
-                <div id="gallery-empty" class="hidden text-center py-16">
-                    <p class="text-sm text-[#1A1A1A]">Aucune affiche ne correspond à votre recherche.</p>
-                </div>
             </div>
         </section>
 
