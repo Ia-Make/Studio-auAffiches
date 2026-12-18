@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio AuxAffiches – Carrousel Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --noir:#1A1A1A; --blanc:#FFFFFF; --teal:#2DD4BF; --violet:#7C5CFF; --wa:#25D366; --ligne:rgba(26,26,26,0.10); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#EDEDED; padding:24px; display:flex; flex-direction:column; align-items:center; gap:24px; font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif; }
+
+  .cadre { position:relative; }
+  .slide { width:1080px; height:1350px; background:var(--blanc); color:var(--noir); position:relative; overflow:hidden; transform-origin:top left; padding:72px 72px 64px; display:flex; flex-direction:column; }
+
+  /* grille de fond fine sur chaque slide */
+  .slide::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(to right, var(--ligne) 2px, transparent 2px),
+      linear-gradient(to bottom, var(--ligne) 2px, transparent 2px);
+    background-size:72px 72px; }
+
+  /* en-tête et pied communs */
+  .haut, .bas { display:flex; justify-content:space-between; align-items:center; font-size:26px; font-weight:700; position:relative; z-index:2; }
+  .marque { display:flex; align-items:center; gap:14px; font-weight:800; font-size:30px; letter-spacing:-1px; }
+  .marque i { width:26px; height:26px; background:var(--noir); display:block; }
+  .marque i:nth-child(1) { background:var(--teal); }
+  .haut .tag { font-size:22px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--noir); border:2px solid var(--noir); padding:8px 18px; }
+  .bas { margin-top:auto; font-weight:600; font-size:24px; }
+  .bas .sep { width:10px; height:10px; background:var(--violet); }
+  .corps { flex:1; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:2; }
+
+  h2 { font-size:104px; line-height:1.02; font-weight:800; letter-spacing:-4px; color:var(--noir); }
+  .accent-teal { color:var(--noir); background:var(--teal); padding:0 22px; display:inline-block; }
+  .accent-violet { color:var(--noir); background:var(--violet); padding:0 22px; display:inline-block; }
+  .petit { font-size:34px; line-height:1.4; color:#4A4A4A; font-weight:500; }
+  .btn { display:inline-flex; align-items:center; gap:16px; background:var(--noir); color:var(--blanc); font-weight:700; font-size:32px; padding:26px 44px; border:2px solid var(--noir); }
+  .btn.wa { background:var(--wa); border-color:var(--wa); color:var(--blanc); }
+  .btn svg { width:34px; height:34px; fill:currentColor; flex:none; }
+
+  /* 1 : accroche */
+  .s1 .corps { align-items:center; text-align:center; gap:44px; }
+  .s1 .logo { width:150px; height:150px; background:var(--noir); display:flex; align-items:center; justify-content:center; }
+  .s1 .logo i { width:70px; height:70px; background:var(--teal); display:block; }
+  .s1 .petit { max-width:760px; }
+  .s1 h2 .ligne-hl { display:inline-block; }
+
+  /* 2 : vitrine */
+  .s2 .affiches { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:56px; }
+  .s2 .affiches img { width:100%; height:540px; object-fit:cover; object-position:top center; display:block; background:#DDD; border:3px solid var(--noir); }
+  .bandeau { background:var(--noir); color:var(--blanc); font-weight:700; font-size:30px; padding:20px 28px; margin:22px 0 56px; width:100%; display:flex; align-items:center; gap:16px; }
+  .bandeau i { width:14px; height:14px; background:var(--teal); flex:none; }
+  .s2 h2 { font-size:88px; }
+  .s2 .petit { margin-top:26px; max-width:860px; }
+
+  /* 3 : chiffres */
+  .s3 .ligne { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:40px; padding:56px 0; border-bottom:2px solid var(--noir); }
+  .s3 .ligne:last-child { border-bottom:0; }
+  .s3 .nb { font-size:170px; font-weight:800; letter-spacing:-6px; line-height:1; color:var(--noir); }
+  .s3 .nb span { display:inline-block; padding:0 18px; }
+  .s3 .ligne:nth-child(1) .nb span { background:var(--teal); }
+  .s3 .ligne:nth-child(2) .nb span { background:var(--violet); color:var(--blanc); }
+  .s3 .ligne:nth-child(3) .nb span { background:var(--noir); color:var(--blanc); }
+  .s3 .petit { font-size:32px; color:#4A4A4A; }
+
+  /* 4 : étapes */
+  .s4 h2 { font-size:92px; text-align:center; }
+  .s4 h2 span { display:inline-block; background:var(--violet); color:var(--blanc); padding:6px 26px; margin-top:14px; }
+  .etapes { display:flex; flex-direction:column; gap:22px; margin-top:72px; }
+  .etapes div { display:flex; align-items:center; gap:26px; background:var(--blanc); border:3px solid var(--noir); font-weight:700; font-size:32px; padding:24px 32px; color:var(--noir); }
+  .etapes .num { width:64px; height:64px; flex:none; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; color:var(--blanc); }
+  .etapes div:nth-child(1) .num { background:var(--noir); }
+  .etapes div:nth-child(2) .num { background:var(--teal); color:var(--noir); }
+  .etapes div:nth-child(3) .num { background:var(--violet); }
+  .etapes div:nth-child(4) .num { background:var(--wa); }
+
+  /* 5 : offre */
+  .s5 .carte { background:var(--noir); color:var(--blanc); padding:80px 72px; position:relative; margin:auto 0; }
+  .s5 .carte::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.08) 2px, transparent 2px),
+      linear-gradient(to bottom, rgba(255,255,255,0.08) 2px, transparent 2px);
+    background-size:72px 72px; }
+  .s5 .rond { position:absolute; top:-2px; right:-2px; width:130px; height:130px; background:var(--teal); display:flex; align-items:center; justify-content:center; }
+  .s5 .rond i { width:56px; height:56px; background:var(--noir); display:block; }
+  .s5 h2 { font-size:96px; letter-spacing:-4px; color:var(--blanc); }
+  .s5 h2 em { font-style:normal; background:var(--teal); color:var(--noir); padding:0 20px; display:inline-block; }
+  .s5 .petit { color:#D4D4D4; font-weight:500; margin:32px 0 56px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<div class="cadre"><div class="slide s1">
+  <div class="haut"><span class="marque"><i></i>Studio AuxAffiches</span><span class="tag">#Affiches</span></div>
+  <div class="corps">
+    <div class="logo"><i></i></div>
+    <h2>Prêt à vous<br>faire <span class="accent-teal">remarquer</span> ?</h2>
+    <p class="petit">Des affiches professionnelles pour votre commerce, prêtes en 24 h.</p>
+    <span class="btn wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Commander sur WhatsApp</span>
+  </div>
+  <div class="bas"><span>@samuel.inwork</span><span class="sep"></span><span>+223 90 07 68 20</span></div>
+</div></div>
+
+<!-- 2 -->
+<div class="cadre"><div class="slide s2">
+  <div class="haut"><span class="marque"><i></i>Studio AuxAffiches</span><span class="tag">#Affiches</span></div>
+  <div class="corps">
+    <div class="affiches" id="vitrine"></div>
+    <div class="bandeau"><i></i>Moins de bruit. Plus d’impact.</div>
+    <h2>Votre affiche est la première <span class="accent-violet">impression</span>.</h2>
+    <p class="petit">Vos clients décident en quelques secondes. Votre affiche doit dire exactement ce que vous vendez.</p>
+  </div>
+  <div class="bas"><span>@samuel.inwork</span><span class="sep"></span><span>ia-make.github.io/Studio-auxAffiches</span></div>
+</div></div>
+
+<!-- 3 -->
+<div class="cadre"><div class="slide s3">
+  <div class="haut"><span class="marque"><i></i>Studio AuxAffiches</span><span class="tag">#Affiches</span></div>
+  <div class="corps">
+    <div class="ligne"><div class="nb"><span>2 500 F</span></div><p class="petit">Prix de départ d’une affiche.</p></div>
+    <div class="ligne"><div class="nb"><span>24 h</span></div><p class="petit">Pour recevoir votre première proposition.</p></div>
+    <div class="ligne"><div class="nb"><span>4K</span></div><p class="petit">Haute définition, prête à publier.</p></div>
+  </div>
+  <div class="bas"><span>@samuel.inwork</span><span class="sep"></span><span>ia-make.github.io/Studio-auxAffiches</span></div>
+</div></div>
+
+<!-- 4 -->
+<div class="cadre"><div class="slide s4">
+  <div class="haut"><span class="marque"><i></i>Studio AuxAffiches</span><span class="tag">#Affiches</span></div>
+  <div class="corps">
+    <h2>Comment<br><span>commander ?</span></h2>
+    <div class="etapes">
+      <div><span class="num">1</span>Envoyez votre brief sur WhatsApp</div>
+      <div><span class="num">2</span>Je crée votre affiche avec l’IA</div>
+      <div><span class="num">3</span>Demandez vos retouches</div>
+      <div><span class="num">4</span>Recevez vos fichiers HD</div>
+    </div>
+  </div>
+  <div class="bas"><span>@samuel.inwork</span><span class="sep"></span><span>+223 90 07 68 20</span></div>
+</div></div>
+
+<!-- 5 -->
+<div class="cadre"><div class="slide s5">
+  <div class="haut"><span class="marque"><i></i>Studio AuxAffiches</span><span class="tag">#Offre</span></div>
+  <div class="carte">
+    <div class="rond"><i></i></div>
+    <h2><em>−500 F</em> sur votre 1ʳᵉ commande</h2>
+    <p class="petit">Offre de lancement réservée aux 10 premiers clients.</p>
+    <span class="btn wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Commander sur WhatsApp</span>
+  </div>
+  <div class="bas"><span>@samuel.inwork</span><span class="sep"></span><span>+223 90 07 68 20</span></div>
+</div></div>
+
+<script>
+  const B = "https://ia-make.github.io/Studio-auxAffiches/images/";
+  [ "new2-ZY7vjYAwQreLloLig396.jpg", "new1-1yqGTtxy7WSLEFysRTMT.jpg", "new7-xQwHHBmVLRWhOCEDyhoQ.jpg" ].forEach(n => {
+    const i = document.createElement("img"); i.src = B + n; i.alt = "Affiche";
+    document.getElementById("vitrine").appendChild(i);
+  });
+
+  function ajuster() {
+    const s = Math.min(1, (innerWidth - 48) / 1080);
+    document.querySelectorAll(".cadre").forEach(c => {
+      c.style.width = 1080 * s + "px"; c.style.height = 1350 * s + "px";
+      c.firstElementChild.style.transform = "scale(" + s + ")";
+    });
+  }
+  addEventListener("resize", ajuster); ajuster();
+</script>
+</body>
+</html>
