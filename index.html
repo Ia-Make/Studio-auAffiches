@@ -84,12 +84,12 @@
         <div class="relative w-full bg-[#F4F3F1] rounded-b-[40px] md:rounded-b-[64px] overflow-hidden border-b border-black/[0.04]">
             <!-- Bandeau horizontal d'affiches animées en arrière-plan (z-0) -->
             <div class="absolute inset-0 z-0 flex items-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
-                <div id="hero-marquee-track" class="marquee-track gap-4 sm:gap-5 px-2 opacity-60">
+                <div id="hero-marquee-track" class="marquee-track gap-4 sm:gap-5 px-2 opacity-90">
                     <!-- Les affiches seront injectées et dupliquées par JS pour une boucle infinie -->
                 </div>
                 <!-- Voile blanc/beige dégradé pour garantir un contraste et une lisibilité parfaits du texte -->
-                <div class="absolute inset-0 bg-gradient-to-b from-[#F4F3F1]/90 via-[#F4F3F1]/75 to-[#F4F3F1]/95"></div>
-                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(244,243,241,0.92)_0%,rgba(244,243,241,0.45)_65%,rgba(244,243,241,0.85)_100%)]"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-[#F4F3F1]/65 via-[#F4F3F1]/40 to-[#F4F3F1]/80"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(244,243,241,0.55)_0%,rgba(244,243,241,0.15)_65%,rgba(244,243,241,0.5)_100%)]"></div>
             </div>
 
             <div class="relative z-10 max-w-[1200px] mx-auto">
@@ -192,6 +192,39 @@
                 </button>
                 <button type="button" onclick="openPortfolioModal(7)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
                     Mali Énergie Solaire
+                </button>
+                <button type="button" onclick="openPortfolioModal(8)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Le Régal de Bamako
+                </button>
+                <button type="button" onclick="openPortfolioModal(9)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Pharmacie de la Santé
+                </button>
+                <button type="button" onclick="openPortfolioModal(10)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Librairie du Savoir
+                </button>
+                <button type="button" onclick="openPortfolioModal(11)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Pressing Élégance Mali
+                </button>
+                <button type="button" onclick="openPortfolioModal(12)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Garage Diarra &amp; Frères
+                </button>
+                <button type="button" onclick="openPortfolioModal(13)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Électro Mali Confort
+                </button>
+                <button type="button" onclick="openPortfolioModal(14)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Mali Agro-Fournitures
+                </button>
+                <button type="button" onclick="openPortfolioModal(15)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Informatique Mali Service
+                </button>
+                <button type="button" onclick="openPortfolioModal(16)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Auto-École Le Volant d'Or
+                </button>
+                <button type="button" onclick="openPortfolioModal(17)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Optique Vision du Mali
+                </button>
+                <button type="button" onclick="openPortfolioModal(18)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                    Briqueterie Benkadi
                 </button>
             </div>
         </section>
@@ -533,7 +566,18 @@
             { name: "Sore Telecom", sector: "High-Tech & MM", promo: "Jusqu'à -35%", location: "Badalabougou, Bamako", icon: "smartphone", accent: "bg-[#181C24] text-white", imageUrl: "images/sore-telecom.jpg" },
             { name: "Moto Djanga", sector: "Motos & Pièces", promo: "-100 000 FCFA", location: "Lafiabougou, Bamako", icon: "bike", accent: "bg-[#241E1E] text-white", imageUrl: "images/moto-djanga.jpg" },
             { name: "Les Délices de Bamako", sector: "Boulangerie", promo: "3 achetés = 1 offert", location: "Niamakoro, Bamako", icon: "croissant", accent: "bg-[#2A2520] text-white", imageUrl: "images/delices-bamako.jpg" },
-            { name: "Mali Énergie Solaire", sector: "Solaire & Kits", promo: "Jusqu'à -20%", location: "Sotuba, Bamako", icon: "sun", accent: "bg-[#1D2420] text-white", imageUrl: "images/energie-solaire.jpg" }
+            { name: "Mali Énergie Solaire", sector: "Solaire & Kits", promo: "Jusqu'à -20%", location: "Sotuba, Bamako", icon: "sun", accent: "bg-[#1D2420] text-white", imageUrl: "images/energie-solaire.jpg" },
+            { name: "Le Régal de Bamako", sector: "Fast-Food & Grillade", promo: "Chaud & Rapide", location: "Badalabougou, Bamako", icon: "utensils", accent: "bg-[#2A1D14] text-white", imageUrl: "images/regal-bamako.jpg" },
+            { name: "Pharmacie de la Santé", sector: "Santé & Parapharmacie", promo: "Meilleur prix", location: "Kalaban Coura, Bamako", icon: "pill", accent: "bg-[#12291F] text-white", imageUrl: "images/pharmacie-sante.jpg" },
+            { name: "Librairie du Savoir", sector: "Librairie & Papeterie", promo: "Prix réduits", location: "N'Golonina, Bamako", icon: "book-open", accent: "bg-[#1E2430] text-white", imageUrl: "images/librairie-savoir.jpg" },
+            { name: "Pressing Élégance Mali", sector: "Pressing & Repassage", promo: "Fraîcheur & Éclat", location: "Hippodrome, Bamako", icon: "wind", accent: "bg-[#241A2E] text-white", imageUrl: "images/pressing-elegance.jpg" },
+            { name: "Garage Diarra & Frères", sector: "Mécanique Auto", promo: "Vidange + diag. 15 000 F", location: "Sénou, Bamako", icon: "car", accent: "bg-[#26221A] text-white", imageUrl: "images/garage-diarra.jpg" },
+            { name: "Électro Mali Confort", sector: "Électroménager", promo: "-20% à -35%", location: "ACI 2000, Bamako", icon: "refrigerator", accent: "bg-[#101E2A] text-white", imageUrl: "images/electro-mali.jpg" },
+            { name: "Mali Agro-Fournitures", sector: "Agriculture", promo: "Spécial campagne", location: "Bagadadji, Bamako", icon: "sprout", accent: "bg-[#16261B] text-white", imageUrl: "images/agro-fournitures.jpg" },
+            { name: "Informatique Mali Service", sector: "Informatique", promo: "Matériel & réparation", location: "Hamdallaye, Bamako", icon: "laptop", accent: "bg-[#1A1E2E] text-white", imageUrl: "images/informatique-ims.jpg" },
+            { name: "Auto-École Le Volant d'Or", sector: "Permis & Code", promo: "Permis express", location: "Badalabougou, Bamako", icon: "car-front", accent: "bg-[#2B2114] text-white", imageUrl: "images/auto-ecole-volant.jpg" },
+            { name: "Optique Vision du Mali", sector: "Optique & Vue", promo: "Santé visuelle", location: "ACI 2000, Bamako", icon: "glasses", accent: "bg-[#132B2B] text-white", imageUrl: "images/optique-vision.jpg" },
+            { name: "Briqueterie Benkadi", sector: "Briques & Matériaux", promo: "Promo chantier", location: "Yirimadio, Bamako", icon: "building-2", accent: "bg-[#2E2118] text-white", imageUrl: "images/briqueterie-benkadi.jpg" }
         ];
 
         // Génération du bandeau horizontal infini (Marquee) en arrière-plan du Hero
