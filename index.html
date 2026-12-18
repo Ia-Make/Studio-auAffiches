@@ -16,7 +16,7 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
                         display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
                     },
                 }
@@ -31,7 +31,7 @@
         }
         /* Boutons pill avec transition douce */
         .pill-btn {
-            border-radius: 9999px;
+            border-radius: 0;
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         /* Badges inclinés */
@@ -81,7 +81,7 @@
     <div id="accueil" class="w-full min-h-screen bg-[#FFFFFF]">
 
         <!-- 1. EN-TÊTE + HERO (Fond #F4F3F1 pleine largeur avec grands coins arrondis en bas) -->
-        <div class="relative w-full bg-[#F4F3F1] rounded-b-[40px] md:rounded-b-[64px] overflow-hidden border-b border-black/[0.04]">
+        <div class="relative w-full bg-[#F4F3F1] overflow-hidden border-b border-black/[0.04]">
             <!-- Bandeau horizontal d'affiches animées en arrière-plan (z-0) -->
             <div class="absolute inset-0 z-0 flex items-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
                 <div id="hero-marquee-track" class="marquee-track gap-5 sm:gap-6 px-2">
@@ -96,26 +96,26 @@
                 <!-- Header (barre du haut) -->
                 <header class="px-5 sm:px-8 md:px-12 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-                    <span id="email-text" class="text-xs sm:text-sm font-medium text-neutral-600 mr-1">
+                    <span id="email-text" class="text-xs sm:text-sm font-medium text-[#1A1A1A] mr-1">
                         samuel.inbiz@gmail.com
                     </span>
                     <button 
                         id="copy-email-btn"
                         type="button"
-                        class="pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white text-[#1A1A1A] border border-black/10 hover:bg-[#1A1A1A] hover:text-white cursor-pointer flex items-center gap-1.5">
+                        class="pill-btn px-3.5 py-1.5 text-xs font-semibold bg-[#1A1A1A] text-white border border-[#1A1A1A] hover:bg-neutral-800 hover:text-white cursor-pointer flex items-center gap-1.5">
                         <span id="copy-label">Copier</span>
                     </button>
                     <a 
                         href="https://wa.me/22390076820?text=Bonjour%20AfficheIA%20Mali%2C%20je%20souhaite%20cr%C3%A9er%20une%20affiche%20publicitaire."
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="pill-btn px-3.5 py-1.5 text-xs font-semibold bg-white text-[#1A1A1A] border border-black/15 hover:border-[#1A1A1A] hover:bg-neutral-50 flex items-center gap-1.5">
+                        class="pill-btn px-3.5 py-1.5 text-xs font-semibold bg-[#1A1A1A] text-white border border-[#1A1A1A] hover:bg-neutral-800 flex items-center gap-1.5">
                         WhatsApp
                     </a>
                 </div>
 
                 <!-- Droite : Navigation discrète -->
-                <nav class="hidden sm:flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-600">
+                <nav class="hidden sm:flex items-center gap-2 text-xs sm:text-sm font-medium text-[#1A1A1A]">
                     <a href="#accueil" class="hover:text-[#1A1A1A] transition-colors">Accueil</a>
                     <span class="text-neutral-300">/</span>
                     <button type="button" onclick="openPortfolioModal()" class="hover:text-[#1A1A1A] transition-colors cursor-pointer">Portfolio</button>
@@ -130,7 +130,7 @@
             <section class="px-5 sm:px-8 md:px-12 pt-10 sm:pt-14 md:pt-16 pb-16 sm:pb-20 md:pb-24 text-center flex flex-col items-center">
                 <!-- Avatar circulaire avec bulle blanche inclinée -->
                 <div class="relative inline-flex items-center justify-center mb-8">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden bg-[#E8E8E6] border-2 border-white ring-1 ring-black/10 flex items-center justify-center">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 overflow-hidden bg-[#E8E8E6] border-2 border-white ring-1 ring-black/10 flex items-center justify-center">
                         <!-- Avatar illustratif avec fallback -->
                         <img 
                             src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" 
@@ -140,7 +140,7 @@
                         />
                     </div>
                     <!-- Badge blanc incliné à droite -->
-                    <span class="absolute -right-20 sm:-right-24 top-3 badge-tilt-right bg-white text-[#1A1A1A] text-[11px] sm:text-xs font-semibold px-3.5 py-1.5 rounded-full border border-black/10 whitespace-nowrap">
+                    <span class="absolute -right-20 sm:-right-24 top-3 badge-tilt-right bg-white text-[#1A1A1A] text-[11px] sm:text-xs font-semibold px-3.5 py-1.5 border border-black/10 whitespace-nowrap">
                         AfficheIA Mali 👋
                     </span>
                 </div>
@@ -151,7 +151,7 @@
                 </h1>
 
                 <!-- Sous-titre court -->
-                <p class="text-sm sm:text-base md:text-[17px] text-neutral-600 max-w-xl leading-relaxed mb-9">
+                <p class="text-sm sm:text-base md:text-[17px] text-[#1A1A1A] max-w-xl leading-relaxed mb-9">
                     Des visuels professionnels, rapides et abordables pour booster vos ventes à Bamako et partout au Mali.
                 </p>
                     <!-- Bouton pill noir principal -->
@@ -169,61 +169,61 @@
         <!-- 2. BANDEAU DES COMMERCES / SECTEURS (Fond blanc pleine largeur) -->
         <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 py-10 sm:py-12">
             <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-10 md:gap-x-12 gap-y-5 text-center">
-                <button type="button" onclick="openPortfolioModal(0)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(0)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Boutique Djiguiya
                 </button>
-                <button type="button" onclick="openPortfolioModal(1)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(1)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Superette Al-Baraka
                 </button>
-                <button type="button" onclick="openPortfolioModal(2)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(2)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Salon Kègè
                 </button>
-                <button type="button" onclick="openPortfolioModal(3)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(3)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Quincaillerie Moderne
                 </button>
-                <button type="button" onclick="openPortfolioModal(4)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(4)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Sore Telecom
                 </button>
-                <button type="button" onclick="openPortfolioModal(5)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(5)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Moto Djanga
                 </button>
-                <button type="button" onclick="openPortfolioModal(6)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(6)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Les Délices de Bamako
                 </button>
-                <button type="button" onclick="openPortfolioModal(7)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(7)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Mali Énergie Solaire
                 </button>
-                <button type="button" onclick="openPortfolioModal(8)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(8)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Le Régal de Bamako
                 </button>
-                <button type="button" onclick="openPortfolioModal(9)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(9)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Pharmacie de la Santé
                 </button>
-                <button type="button" onclick="openPortfolioModal(10)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(10)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Librairie du Savoir
                 </button>
-                <button type="button" onclick="openPortfolioModal(11)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(11)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Pressing Élégance Mali
                 </button>
-                <button type="button" onclick="openPortfolioModal(12)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(12)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Garage Diarra &amp; Frères
                 </button>
-                <button type="button" onclick="openPortfolioModal(13)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(13)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Électro Mali Confort
                 </button>
-                <button type="button" onclick="openPortfolioModal(14)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(14)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Mali Agro-Fournitures
                 </button>
-                <button type="button" onclick="openPortfolioModal(15)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(15)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Informatique Mali Service
                 </button>
-                <button type="button" onclick="openPortfolioModal(16)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(16)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Auto-École Le Volant d'Or
                 </button>
-                <button type="button" onclick="openPortfolioModal(17)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(17)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Optique Vision du Mali
                 </button>
-                <button type="button" onclick="openPortfolioModal(18)" class="font-display font-semibold text-sm sm:text-[15px] text-neutral-700 hover:text-black transition-colors cursor-pointer">
+                <button type="button" onclick="openPortfolioModal(18)" class="font-display font-semibold text-sm sm:text-[15px] text-[#1A1A1A] hover:text-black transition-colors cursor-pointer">
                     Briqueterie Benkadi
                 </button>
             </div>
@@ -256,9 +256,9 @@
 
         <!-- 2.6 GRANDE ZONE "À LA UNE" (Mise en avant grand format) -->
         <section class="w-full bg-[#FFFFFF] px-6 sm:px-10 pb-16 sm:pb-24">
-            <div class="max-w-[1200px] mx-auto bg-[#1A1A1A] text-white rounded-[36px] md:rounded-[48px] p-6 sm:p-10 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center overflow-hidden">
+            <div class="max-w-[1200px] mx-auto bg-[#1A1A1A] text-white p-6 sm:p-10 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center overflow-hidden">
                 <div class="lg:col-span-7 flex flex-col items-start">
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/10 text-white px-3 py-1 rounded-full mb-5">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/10 text-white px-3 py-1 mb-5">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                         Format Grand Impact
                     </span>
@@ -284,7 +284,7 @@
                     </div>
                 </div>
                 <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                    <button type="button" onclick="openPortfolioModal(0)" class="group w-full max-w-[300px] aspect-[3/4] rounded-3xl overflow-hidden bg-neutral-800 border border-white/15 hover:scale-[1.02] transition-transform cursor-pointer">
+                    <button type="button" onclick="openPortfolioModal(0)" class="group w-full max-w-[300px] aspect-[3/4] overflow-hidden bg-neutral-800 border border-white/15 hover:scale-[1.02] transition-transform cursor-pointer">
                         <img src="images/djiguiya.jpg" alt="Boutique Djiguiya" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/2A2A2A/FFFFFF?text=Boutique+Djiguiya'" />
                     </button>
                 </div>
@@ -305,21 +305,21 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
                     <!-- Grande carte verticale -->
-                    <button type="button" onclick="openPortfolioModal(1)" class="md:col-span-5 md:row-span-2 group rounded-[28px] overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer min-h-[360px]">
+                    <button type="button" onclick="openPortfolioModal(1)" class="md:col-span-5 md:row-span-2 group overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer min-h-[360px]">
                         <img src="images/albaraka.jpg" alt="Superette Al-Baraka" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x800/232321/FFFFFF?text=Superette+Al-Baraka'" />
                     </button>
 
                     <!-- Carte moyenne horizontale -->
-                    <button type="button" onclick="openPortfolioModal(4)" class="md:col-span-7 group rounded-[28px] overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer aspect-[16/9] md:aspect-auto md:h-64">
+                    <button type="button" onclick="openPortfolioModal(4)" class="md:col-span-7 group overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer aspect-[16/9] md:aspect-auto md:h-64">
                         <img src="images/sore-telecom.jpg" alt="Sore Telecom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/800x450/181C24/FFFFFF?text=Sore+Telecom'" />
                     </button>
 
                     <!-- Deux petites cartes compactes côte à côte -->
-                    <button type="button" onclick="openPortfolioModal(2)" class="md:col-span-3 group rounded-[24px] overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer aspect-square">
+                    <button type="button" onclick="openPortfolioModal(2)" class="md:col-span-3 group overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer aspect-square">
                         <img src="images/kege.jpg" alt="Salon Kègè" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/400x400/2B2627/FFFFFF?text=Salon+Kege'" />
                     </button>
 
-                    <button type="button" onclick="openPortfolioModal(5)" class="md:col-span-4 group rounded-[24px] overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer aspect-[16/10] md:aspect-auto">
+                    <button type="button" onclick="openPortfolioModal(5)" class="md:col-span-4 group overflow-hidden bg-neutral-200 border border-black/5 hover:border-[#1A1A1A] transition-all cursor-pointer aspect-[16/10] md:aspect-auto">
                         <img src="images/moto-djanga.jpg" alt="Moto Djanga" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/500x320/241E1E/FFFFFF?text=Moto+Djanga'" />
                     </button>
                 </div>
@@ -327,7 +327,7 @@
         </section>
 
         <!-- 3. SECTION SERVICES (Fond #F4F3F1 avec grands coins arrondis en haut) -->
-        <section id="services" class="w-full bg-[#F4F3F1] rounded-t-[40px] md:rounded-t-[64px] border-t border-black/[0.04] px-6 sm:px-10 md:px-16 pt-16 sm:pt-20 md:pt-24 pb-24 sm:pb-28 md:pb-32">
+        <section id="services" class="w-full bg-[#F4F3F1] border-t border-black/[0.04] px-6 sm:px-10 md:px-16 pt-16 sm:pt-20 md:pt-24 pb-24 sm:pb-28 md:pb-32">
             <div class="max-w-[1200px] mx-auto">
                 <!-- Titre centré -->
                 <div class="text-center max-w-2xl mx-auto mb-12">
@@ -339,7 +339,7 @@
                 <!-- Séparateur avec badge incliné "Nos Services" -->
                 <div class="relative flex items-center justify-center mb-12">
                     <div class="w-full border-t border-black/[0.08]"></div>
-                    <span class="absolute badge-tilt bg-white text-[#1A1A1A] text-xs font-semibold px-4 py-1.5 rounded-full border border-black/10">
+                    <span class="absolute badge-tilt bg-white text-[#1A1A1A] text-xs font-semibold px-4 py-1.5 border border-black/10">
                         Nos Services
                     </span>
                 </div>
@@ -348,41 +348,41 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
                     <!-- Service 1 -->
                     <div class="flex flex-col items-start">
-                        <div class="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center mb-4">
+                        <div class="w-10 h-10 bg-white border border-black/10 flex items-center justify-center mb-4">
                             <i data-lucide="shirt" class="w-5 h-5 text-[#1A1A1A] stroke-[1.5]"></i>
                         </div>
                         <h3 class="font-display font-bold text-base text-[#1A1A1A] mb-2">Boutiques & Mode</h3>
-                        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-[#1A1A1A] leading-relaxed">
                             Bazins, pagnes, prêt-à-porter, bijoux et promotions saisonnières.
                         </p>
                     </div>
                     <!-- Service 2 -->
                     <div class="flex flex-col items-start">
-                        <div class="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center mb-4">
+                        <div class="w-10 h-10 bg-white border border-black/10 flex items-center justify-center mb-4">
                             <i data-lucide="store" class="w-5 h-5 text-[#1A1A1A] stroke-[1.5]"></i>
                         </div>
                         <h3 class="font-display font-bold text-base text-[#1A1A1A] mb-2">Alimentation & Commerce</h3>
-                        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-[#1A1A1A] leading-relaxed">
                             Superettes, boulangeries, épiceries et marchés.
                         </p>
                     </div>
                     <!-- Service 3 -->
                     <div class="flex flex-col items-start">
-                        <div class="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center mb-4">
+                        <div class="w-10 h-10 bg-white border border-black/10 flex items-center justify-center mb-4">
                             <i data-lucide="scissors" class="w-5 h-5 text-[#1A1A1A] stroke-[1.5]"></i>
                         </div>
                         <h3 class="font-display font-bold text-base text-[#1A1A1A] mb-2">Services & Beauté</h3>
-                        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-[#1A1A1A] leading-relaxed">
                             Salons de coiffure, esthétique, cosmétiques, télécoms.
                         </p>
                     </div>
                     <!-- Service 4 -->
                     <div class="flex flex-col items-start">
-                        <div class="w-10 h-10 rounded-xl bg-white border border-black/10 flex items-center justify-center mb-4">
+                        <div class="w-10 h-10 bg-white border border-black/10 flex items-center justify-center mb-4">
                             <i data-lucide="wrench" class="w-5 h-5 text-[#1A1A1A] stroke-[1.5]"></i>
                         </div>
                         <h3 class="font-display font-bold text-base text-[#1A1A1A] mb-2">Artisanat & Matériaux</h3>
-                        <p class="text-xs sm:text-sm text-neutral-500 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-[#1A1A1A] leading-relaxed">
                             Quincailleries, garages, motos, énergie solaire et ateliers.
                         </p>
                     </div>
@@ -391,25 +391,25 @@
                 <!-- Sous-zone compacte : Comment ça marche en 3 étapes -->
                 <div class="mt-16 pt-12 border-t border-black/[0.08]">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
-                        <div class="bg-white rounded-2xl p-5 border border-black/5 flex items-start gap-4">
-                            <span class="w-8 h-8 rounded-full bg-[#1A1A1A] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                        <div class="bg-white p-5 border border-black/5 flex items-start gap-4">
+                            <span class="w-8 h-8 bg-[#1A1A1A] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
                             <div>
                                 <h4 class="font-display font-bold text-sm text-[#1A1A1A] mb-1">Envoyez vos infos</h4>
-                                <p class="text-xs text-neutral-500 leading-relaxed">Texte, promo, numéro et quartier sur WhatsApp.</p>
+                                <p class="text-xs text-[#1A1A1A] leading-relaxed">Texte, promo, numéro et quartier sur WhatsApp.</p>
                             </div>
                         </div>
-                        <div class="bg-white rounded-2xl p-5 border border-black/5 flex items-start gap-4">
-                            <span class="w-8 h-8 rounded-full bg-[#1A1A1A] text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                        <div class="bg-white p-5 border border-black/5 flex items-start gap-4">
+                            <span class="w-8 h-8 bg-[#1A1A1A] text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
                             <div>
                                 <h4 class="font-display font-bold text-sm text-[#1A1A1A] mb-1">Création IA en 24h</h4>
-                                <p class="text-xs text-neutral-500 leading-relaxed">Design sur-mesure adapté à votre commerce.</p>
+                                <p class="text-xs text-[#1A1A1A] leading-relaxed">Design sur-mesure adapté à votre commerce.</p>
                             </div>
                         </div>
-                        <div class="bg-white rounded-2xl p-5 border border-black/5 flex items-start gap-4">
-                            <span class="w-8 h-8 rounded-full bg-[#1A1A1A] text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                        <div class="bg-white p-5 border border-black/5 flex items-start gap-4">
+                            <span class="w-8 h-8 bg-[#1A1A1A] text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
                             <div>
                                 <h4 class="font-display font-bold text-sm text-[#1A1A1A] mb-1">Livraison & Retouches</h4>
-                                <p class="text-xs text-neutral-500 leading-relaxed">Réception en HD, prêt pour statut & impression.</p>
+                                <p class="text-xs text-[#1A1A1A] leading-relaxed">Réception en HD, prêt pour statut & impression.</p>
                             </div>
                         </div>
                     </div>
@@ -418,11 +418,11 @@
         </section>
 
         <!-- 4. SECTION CTA FINALE + FOOTER (Fond blanc avec grands coins arrondis en haut superposés sur #F4F3F1) -->
-        <section id="contact" class="relative z-10 w-full bg-[#FFFFFF] rounded-t-[40px] md:rounded-t-[64px] -mt-12 md:-mt-16 border-t border-black/[0.04] px-6 sm:px-12 pt-16 sm:pt-20 md:pt-24 pb-12 sm:pb-16 text-center">
+        <section id="contact" class="relative z-10 w-full bg-[#FFFFFF] -mt-12 md:-mt-16 border-t border-black/[0.04] px-6 sm:px-12 pt-16 sm:pt-20 md:pt-24 pb-12 sm:pb-16 text-center">
             <div class="max-w-[1200px] mx-auto">
                 <div class="max-w-2xl mx-auto flex flex-col items-center">
                     <!-- Petite icône circulaire poignée de main -->
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#F4F3F1] border border-black/5 flex items-center justify-center mb-7">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-[#F4F3F1] border border-black/5 flex items-center justify-center mb-7">
                         <i data-lucide="handshake" class="w-8 h-8 sm:w-9 sm:h-9 text-[#1A1A1A] stroke-[1.4]"></i>
                     </div>
 
@@ -432,7 +432,7 @@
                     </h2>
 
                     <!-- Sous-titre -->
-                    <p class="text-sm sm:text-base text-neutral-500 mb-9">
+                    <p class="text-sm sm:text-base text-[#1A1A1A] mb-9">
                         Prête en 24h à partir de 3 000 FCFA. Discutons de votre projet.
                     </p>
 
@@ -449,14 +449,14 @@
                         <button 
                             type="button"
                             onclick="openPricingModal()"
-                            class="pill-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#1A1A1A] text-sm font-medium border border-black/20 hover:border-[#1A1A1A] hover:bg-neutral-50 cursor-pointer">
+                            class="pill-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#1A1A1A] text-white text-sm font-medium border border-[#1A1A1A] hover:bg-neutral-800 cursor-pointer">
                             <span>Voir les tarifs</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- 5. FOOTER -->
-                <footer class="mt-16 sm:mt-24 pt-8 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+                <footer class="mt-16 sm:mt-24 pt-8 border-t border-black/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#1A1A1A]">
                     <div>
                         © 2026 AfficheIA Mali. Tous droits réservés.
                     </div>
@@ -474,13 +474,13 @@
 
     <!-- MODALE PORTFOLIO -->
     <div id="portfolio-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closePortfolioModal()">
-        <div class="modal-animate bg-[#F4F3F1] rounded-[32px] max-w-4xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-black/10 shadow-2xl">
+        <div class="modal-animate bg-[#F4F3F1] max-w-4xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-black/10 shadow-2xl">
             <div class="flex items-center justify-between mb-6">
                 <div>
                     <h3 class="font-display font-bold text-2xl text-[#1A1A1A]">Mes Affiches IA</h3>
-                    <p class="text-xs sm:text-sm text-neutral-500">Exemples de créations pour des commerces à Bamako & au Mali</p>
+                    <p class="text-xs sm:text-sm text-[#1A1A1A]">Exemples de créations pour des commerces à Bamako & au Mali</p>
                 </div>
-                <button type="button" onclick="closePortfolioModal()" class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors cursor-pointer" aria-label="Fermer">
+                <button type="button" onclick="closePortfolioModal()" class="w-10 h-10 bg-white border border-black/10 flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors cursor-pointer" aria-label="Fermer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -492,51 +492,51 @@
 
     <!-- MODALE TARIFS -->
     <div id="pricing-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closePricingModal()">
-        <div class="modal-animate bg-[#F4F3F1] rounded-[32px] max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-black/10 shadow-2xl">
+        <div class="modal-animate bg-[#F4F3F1] max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 border border-black/10 shadow-2xl">
             <div class="flex items-center justify-between mb-6">
                 <div>
                     <h3 class="font-display font-bold text-2xl text-[#1A1A1A]">Tarifs & Packs</h3>
-                    <p class="text-xs sm:text-sm text-neutral-500">Des prix clairs et accessibles, livraison rapide en 24h</p>
+                    <p class="text-xs sm:text-sm text-[#1A1A1A]">Des prix clairs et accessibles, livraison rapide en 24h</p>
                 </div>
-                <button type="button" onclick="closePricingModal()" class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors cursor-pointer" aria-label="Fermer">
+                <button type="button" onclick="closePricingModal()" class="w-10 h-10 bg-white border border-black/10 flex items-center justify-center hover:bg-[#1A1A1A] hover:text-white transition-colors cursor-pointer" aria-label="Fermer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <!-- Offre Promo / Flash -->
-                <div class="bg-white rounded-2xl p-6 border border-black/10 flex flex-col justify-between">
+                <div class="bg-white p-6 border border-black/10 flex flex-col justify-between">
                     <div>
                         <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Promo / Offre Flash</span>
                         <h4 class="font-display font-bold text-xl text-[#1A1A1A] mt-2">3 000 – 7 000 FCFA</h4>
-                        <p class="text-xs text-neutral-500 mt-1 mb-4">Boutique, service, vente express, statut WhatsApp</p>
-                        <ul class="space-y-2 text-xs text-neutral-600 mb-6">
+                        <p class="text-xs text-[#1A1A1A] mt-1 mb-4">Boutique, service, vente express, statut WhatsApp</p>
+                        <ul class="space-y-2 text-xs text-[#1A1A1A] mb-6">
                             <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>Visuel accrocheur & texte lisible</span></li>
                             <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>Format adapté (carré ou story/statut)</span></li>
                             <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>1 petite retouche incluse</span></li>
                         </ul>
                     </div>
-                    <a href="https://wa.me/22390076820?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Affiche%20Promo%20%2F%20Offre%20Flash%20(3%20000%20%C3%A0%207%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="pill-btn w-full py-2.5 text-center text-xs font-semibold bg-neutral-100 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white">
+                    <a href="https://wa.me/22390076820?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Affiche%20Promo%20%2F%20Offre%20Flash%20(3%20000%20%C3%A0%207%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="pill-btn w-full py-2.5 text-center text-xs font-semibold bg-[#1A1A1A] text-white hover:bg-neutral-800">
                         Choisir Promo Flash
                     </a>
                 </div>
                 <!-- Offre Événement / Fête -->
-                <div class="bg-white rounded-2xl p-6 border border-black/10 flex flex-col justify-between">
+                <div class="bg-white p-6 border border-black/10 flex flex-col justify-between">
                     <div>
                         <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Événement / Fête</span>
                         <h4 class="font-display font-bold text-xl text-[#1A1A1A] mt-2">5 000 – 15 000 FCFA</h4>
-                        <p class="text-xs text-neutral-500 mt-1 mb-4">Soirée, concert, anniversaire, mariage, conférence, match</p>
-                        <ul class="space-y-2 text-xs text-neutral-600 mb-6">
+                        <p class="text-xs text-[#1A1A1A] mt-1 mb-4">Soirée, concert, anniversaire, mariage, conférence, match</p>
+                        <ul class="space-y-2 text-xs text-[#1A1A1A] mb-6">
                             <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>Mise en scène plus travaillée</span></li>
                             <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>Hiérarchie des infos (date, lieu, heure, contacts, visuels)</span></li>
                             <li class="flex items-start gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-[#1A1A1A] shrink-0 mt-0.5"></i> <span>2 retouches incluses</span></li>
                         </ul>
                     </div>
-                    <a href="https://wa.me/22390076820?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Affiche%20%C3%89v%C3%A9nement%20%2F%20F%C3%AAte%20(5%20000%20%C3%A0%2015%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="pill-btn w-full py-2.5 text-center text-xs font-semibold bg-neutral-100 text-[#1A1A1A] hover:bg-[#1A1A1A] hover:text-white">
+                    <a href="https://wa.me/22390076820?text=Bonjour%2C%20je%20souhaite%20commander%20une%20Affiche%20%C3%89v%C3%A9nement%20%2F%20F%C3%AAte%20(5%20000%20%C3%A0%2015%20000%20FCFA)." target="_blank" rel="noopener noreferrer" class="pill-btn w-full py-2.5 text-center text-xs font-semibold bg-[#1A1A1A] text-white hover:bg-neutral-800">
                         Choisir Événement
                     </a>
                 </div>
                 <!-- Pack Événement ou Promo -->
-                <div class="bg-[#1A1A1A] text-white rounded-2xl p-6 border border-[#1A1A1A] flex flex-col justify-between">
+                <div class="bg-[#1A1A1A] text-white p-6 border border-[#1A1A1A] flex flex-col justify-between">
                     <div>
                         <span class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Pack Complet • Populaire</span>
                         <h4 class="font-display font-bold text-xl mt-2">10 000 – 25 000 FCFA</h4>
@@ -587,19 +587,19 @@
             const createCardHTML = (item) => {
                 if (item.imageUrl) {
                     return `
-                        <div class="w-56 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl overflow-hidden border border-black/10 shadow-lg shrink-0 bg-white">
+                        <div class="w-56 sm:w-72 md:w-80 aspect-[3/4] overflow-hidden border border-black/10 shadow-lg shrink-0 bg-white">
                             <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
                         </div>
                     `;
                 }
                 return `
-                    <div class="w-56 sm:w-72 md:w-80 aspect-[3/4] rounded-2xl ${item.accent} p-5 flex flex-col justify-between shrink-0 border border-black/10 shadow-lg">
+                    <div class="w-56 sm:w-72 md:w-80 aspect-[3/4] ${item.accent} p-5 flex flex-col justify-between shrink-0 border border-black/10 shadow-lg">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] uppercase tracking-wider text-neutral-400 font-medium">${item.sector}</span>
                             <i data-lucide="${item.icon}" class="w-4 h-4 text-white/70"></i>
                         </div>
                         <div>
-                            <span class="inline-block bg-white text-[#1A1A1A] text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2">
+                            <span class="inline-block bg-white text-[#1A1A1A] text-[10px] font-bold px-2.5 py-0.5 mb-2">
                                 ${item.promo}
                             </span>
                             <h4 class="font-display font-bold text-sm sm:text-base leading-tight text-white">${item.name}</h4>
@@ -622,7 +622,7 @@
             const createShowcaseCardHTML = (item, idx) => {
                 const realIdx = idx % portfolioItems.length;
                 return `
-                    <button type="button" onclick="openPortfolioModal(${realIdx})" class="group w-56 sm:w-64 aspect-[3/4] shrink-0 rounded-2xl overflow-hidden bg-neutral-200 border border-black/10 hover:border-[#1A1A1A] transition-all cursor-pointer">
+                    <button type="button" onclick="openPortfolioModal(${realIdx})" class="group w-56 sm:w-64 aspect-[3/4] shrink-0 overflow-hidden bg-neutral-200 border border-black/10 hover:border-[#1A1A1A] transition-all cursor-pointer">
                         <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x800/1A1A1A/FFFFFF?text=${encodeURIComponent(item.name)}'" />
                     </button>
                 `;
@@ -636,7 +636,7 @@
             const grid = document.getElementById('portfolio-grid');
             if (!grid) return;
             grid.innerHTML = portfolioItems.map((item, idx) => `
-                <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-neutral-200 border ${idx === highlightIndex ? 'border-[#1A1A1A] ring-2 ring-[#1A1A1A]/20' : 'border-black/10'}">
+                <div class="aspect-[3/4] w-full overflow-hidden bg-neutral-200 border ${idx === highlightIndex ? 'border-[#1A1A1A] ring-2 ring-[#1A1A1A]/20' : 'border-black/10'}">
                     <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/1A1A1A/FFFFFF?text=${encodeURIComponent(item.name)}'" />
                 </div>
             `).join('');
