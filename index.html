@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio d'Affiches — Affiches uniques créées par l'IA</title>
+  <meta name="description" content="Studio d'Affiches crée des affiches uniques et sur mesure grâce à l'intelligence artificielle : affiches personnalisées, portraits IA, visuels événementiels et réseaux sociaux." />
+  <meta name="theme-color" content="#0b0b12" />
+  <meta property="og:title" content="Studio d'Affiches — Affiches uniques créées par l'IA" />
+  <meta property="og:description" content="Affiches personnalisées, portraits IA, visuels événementiels : votre idée devient un visuel d'exception, livré en haute définition." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5c7a'/%3E%3Cstop offset='1' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Arial, sans-serif' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="#accueil" class="logo">Studio<span>d'Affiches</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#creations">Créations</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#processus">Processus</a></li>
+        <li><a href="#contact" class="btn btn-small">Commander</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="accueil">
+      <div class="container hero-inner">
+        <p class="hero-badge">✦ Créations assistées par intelligence artificielle</p>
+        <h1>Des affiches <em>uniques</em>,<br />imaginées par l'IA.</h1>
+        <p class="hero-sub">
+          Studio d'Affiches transforme votre idée en visuel d'exception.
+          Affiches personnalisées, portraits IA, visuels événementiels —
+          livrés en haute définition, prêts à imprimer ou à publier.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Commander mon affiche</a>
+          <a href="#creations" class="btn btn-ghost">Voir les créations</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>48 h</strong><span>Première proposition</span></li>
+          <li><strong>HD</strong><span>Prêt à imprimer</span></li>
+          <li><strong>∞</strong><span>Styles possibles</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CREATIONS -->
+    <section class="section" id="creations">
+      <div class="container">
+        <p class="section-kicker">Galerie</p>
+        <h2 class="section-title">Nos créations</h2>
+        <p class="section-sub">
+          Quelques univers explorés par le studio. Chaque affiche est une pièce unique,
+          générée par IA puis retouchée à la main.
+        </p>
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="all">Tout</button>
+          <button class="filter" data-filter="art">Art</button>
+          <button class="filter" data-filter="event">Événement</button>
+          <button class="filter" data-filter="brand">Marque</button>
+        </div>
+        <div class="gallery" id="gallery">
+          <figure class="poster" data-cat="art">
+            <div class="poster-art art-1"><span>Nuit Néon</span></div>
+            <figcaption>Art généré — série « Nuit Néon »</figcaption>
+          </figure>
+          <figure class="poster" data-cat="event">
+            <div class="poster-art art-2"><span>Festival Riviera</span></div>
+            <figcaption>Affiche événementielle — Festival Riviera</figcaption>
+          </figure>
+          <figure class="poster" data-cat="art">
+            <div class="poster-art art-3"><span>Cosmos</span></div>
+            <figcaption>Art généré — série « Cosmos »</figcaption>
+          </figure>
+          <figure class="poster" data-cat="brand">
+            <div class="poster-art art-4"><span>Café Aura</span></div>
+            <figcaption>Visuel de marque — Café Aura</figcaption>
+          </figure>
+          <figure class="poster" data-cat="art">
+            <div class="poster-art art-5"><span>Afro Futur</span></div>
+            <figcaption>Art généré — série « Afro Futur »</figcaption>
+          </figure>
+          <figure class="poster" data-cat="event">
+            <div class="poster-art art-6"><span>Expo Rétro</span></div>
+            <figcaption>Affiche événementielle — Expo Rétro</figcaption>
+          </figure>
+        </div>
+        <p class="gallery-note">
+          🔒 Les visuels ci-dessus sont des aperçus de style. Vos affiches sont créées
+          sur mesure, à partir de votre brief.
+        </p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section-alt" id="services">
+      <div class="container">
+        <p class="section-kicker">Services</p>
+        <h2 class="section-title">Ce que je crée pour vous</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🖼️</div>
+            <h3>Affiches personnalisées</h3>
+            <p>Votre marque, votre produit, votre message : une affiche sur mesure qui capte le regard et donne envie.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">👤</div>
+            <h3>Portraits &amp; illustrations IA</h3>
+            <p>Portraits stylisés, avatars uniques, illustrations de marque : votre image, version artistique.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎟️</div>
+            <h3>Affiches événementielles</h3>
+            <p>Concerts, expositions, soirées, lancements : une affiche qui remplit la salle et marque les esprits.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📱</div>
+            <h3>Visuels réseaux sociaux</h3>
+            <p>Formats adaptés à Instagram, LinkedIn et l'affichage urbain, déclinés depuis une même création.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSUS -->
+    <section class="section" id="processus">
+      <div class="container">
+        <p class="section-kicker">Processus</p>
+        <h2 class="section-title">De l'idée à l'affiche en 4 étapes</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Votre brief</h3>
+              <p>Vous me décrivez votre idée, votre style, vos couleurs et l'usage prévu de l'affiche.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Création par l'IA</h3>
+              <p>Je génère plusieurs pistes visuelles à partir de votre brief, sous 48 heures.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Retouches ensemble</h3>
+              <p>On affine la piste choisie : composition, typographie, couleurs, jusqu'au résultat parfait.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Livraison HD</h3>
+              <p>Vous recevez vos fichiers haute définition, prêts à imprimer ou à publier en ligne.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-alt" id="contact">
+      <div class="container contact-inner">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2 class="section-title">Parlons de votre affiche</h2>
+          <p class="section-sub">
+            Décrivez votre projet en quelques lignes : je reviens vers vous rapidement
+            avec un prix et un délai.
+          </p>
+          <ul class="contact-list">
+            <li>📧 <a href="mailto:contact@studiodaffiches.example">contact@studiodaffiches.example</a></li>
+            <li>📸 <a href="#">@studiodaffiches</a></li>
+          </ul>
+        </div>
+        <form class="form" id="contact-form" action="mailto:contact@studiodaffiches.example" method="post" enctype="text/plain">
+          <label>
+            Votre nom
+            <input type="text" name="nom" required placeholder="Ex. Marie Dupont" />
+          </label>
+          <label>
+            Votre email
+            <input type="email" name="email" required placeholder="marie@exemple.com" />
+          </label>
+          <label>
+            Votre projet
+            <textarea name="projet" rows="5" required placeholder="Ex. Une affiche pour l'ouverture de mon café, style rétro, tons chauds…"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Studio d'Affiches — Affiches créées avec l'IA.</p>
+      <p class="footer-note">Site vitrine — Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
